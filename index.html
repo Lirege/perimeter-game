@@ -2920,6 +2920,7 @@ function ensureHqOp(opId){
 
 function hqModal(){
   if(state.phase === "resolve"){ toast("Дождись окончания атаки.", "bad"); return; }
+  if((holding.contractsTaken || 0) >= 2) holding.contractsTaken = 0;
   if(!holding.offers || !holding.offers.length){
     holding.offers = genOffers(holding);
     saveHolding();
@@ -2971,12 +2972,21 @@ function hqModal(){
 
 function startContract(i){
   if(state.phase === "resolve"){ toast("Дождись окончания атаки.", "bad"); return; }
+  if(holding.activeContract && state.operation === "hq_" + holding.activeContract.site && !state.won && !state.defeated){
+    toast("Сначала заверши текущий контракт.", "bad");
+    return;
+  }
   const o = holding.offers && holding.offers[i];
   if(!o) return;
   const opId = buildHqOp(o.site, o.mod, o.mult);
   holding.activeContract = { site: o.site, mod: o.mod, rep: o.rep, mult: o.mult };
   holding.offers.splice(i, 1);
   holding.contractsTaken = (holding.contractsTaken || 0) + 1;
+  if(holding.contractsTaken >= 2){
+    holding.week++;
+    holding.contractsTaken = 0;
+    holding.offers = null;
+  }
   saveHolding();
   closeModal();
   resetGame(opId);
@@ -3018,11 +3028,6 @@ function completeContract(win, stars){
     holding.rep = Math.max(0, holding.rep - 5);
     holding.failed[c.site] = (holding.failed[c.site] || 0) + 1;
     toast("Контракт провален: −5 репутации", "bad");
-  }
-  if(holding.contractsTaken >= 2){
-    holding.week++;
-    holding.contractsTaken = 0;
-    holding.offers = genOffers(holding);
   }
   saveHolding();
 }
