@@ -1043,87 +1043,6 @@
     .mode-card{padding:13px}
     .mode-card b{font-size:14px}
   }
-
-  /* ======== 2.0 · ЖИВОЙ КОНТУР: fx-слой, щиты, кино, док, тикер, аудит ======== */
-  #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-  .mapwrap.boss-air{box-shadow:inset 0 0 90px rgba(255,60,60,.16), inset 0 0 18px rgba(255,60,60,.1)}
-  .mapwrap.boss-air::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(ellipse at 50% 120%, rgba(255,70,70,.14), transparent 60%);
-    animation:bossAir 3.2s ease-in-out infinite}
-  @keyframes bossAir{0%,100%{opacity:.5}50%{opacity:1}}
-
-  .shields .sh{filter:drop-shadow(0 0 4px rgba(61,220,132,.3))}
-  .node .lock{fill:#ff7a6a;font-size:15px;text-anchor:middle;animation:lockIn .3s ease}
-  @keyframes lockIn{from{opacity:0}to{opacity:.95}}
-  .node.encrypted .nbox{stroke:#8a3038;stroke-dasharray:5 3}
-
-  .token.sig-ddos circle:first-child{filter:drop-shadow(0 0 10px rgba(255,95,95,.8))}
-  .token .mini{fill:#3a0f0f;stroke:#ff7a6a;stroke-width:1;animation:miniOrbit 1.6s ease-in-out infinite alternate}
-  .token .mini:nth-of-type(4){animation-delay:-.5s}
-  .token .mini:nth-of-type(5){animation-delay:-1s}
-  @keyframes miniOrbit{from{transform:translate(-2px,-1px)}to{transform:translate(2px,2px)}}
-  .token.sig-apt circle{animation:aptFlick 1.1s steps(2,end) infinite}
-  @keyframes aptFlick{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
-  .token.sig-ph .env{fill:#241407;stroke:#f2b544;stroke-width:1.2}
-  .token.phase2 circle:first-child{stroke:#ffb15a;stroke-width:2.5}
-
-  .vt.audit{position:absolute;top:40px;right:11px;z-index:3}
-  .vt.audit.on{background:#2a1516;border-color:#7a3038;color:#ff9c8a}
-  .node.gap .nbox{animation:gapPulse 1.4s ease-in-out infinite}
-  @keyframes gapPulse{
-    0%,100%{stroke:#ff5f5f;stroke-width:2;filter:drop-shadow(0 0 6px rgba(255,95,95,.4))}
-    50%{stroke:#7a3038;stroke-width:1.5;filter:none}
-  }
-  .node .gap-i{fill:#ff8a7a;font-size:16px;font-weight:700;text-anchor:middle;animation:gapPulse 1.4s ease-in-out infinite}
-
-  .ticker{display:flex;gap:8px;align-items:center;padding:4px 12px;flex:0 0 auto;
-    border:1px solid #16222f;border-radius:6px;background:#0a1119;
-    font-size:10px;color:#7d8ea3;letter-spacing:.03em;overflow:hidden}
-  .ticker .tk-dot{color:#3ddc84;animation:tkBlink 2.4s ease-in-out infinite}
-  @keyframes tkBlink{0%,100%{opacity:.4}50%{opacity:1}}
-  .ticker #tickerText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticker #tickerText.swap{animation:tkIn .4s ease}
-  @keyframes tkIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-  .dock{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:4;
-    display:flex;gap:6px;align-items:stretch;padding:6px;border-radius:9px;
-    background:rgba(9,16,24,.9);border:1px solid #1c2a3a}
-  .dock[hidden]{display:none}
-  .dock-lbl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;color:#5f7186;
-    letter-spacing:.12em;text-align:center;align-self:center}
-  .dock-card{display:flex;flex-direction:column;gap:2px;align-items:flex-start;
-    width:132px;padding:7px 9px;border-radius:7px;background:#0d151f;border:1px solid #26374b;
-    color:#cfe0f0;cursor:pointer;transition:border-color .12s, transform .12s}
-  .dock-card:hover{border-color:#3d5c82;transform:translateY(-1px)}
-  .dock-card .dc-code{font-family:var(--mono);font-size:8.5px;color:var(--accent);letter-spacing:.08em}
-  .dock-card .dc-name{font-size:11.5px;font-weight:600}
-  .dock-card .dc-desc{font-size:9px;color:#7d8ea3;line-height:1.25}
-  .dock-card.used{opacity:.35;cursor:default;filter:saturate(.4)}
-  .dock-card.used:hover{transform:none;border-color:#26374b}
-
-  .cine{position:fixed;inset:0;z-index:42;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(ellipse at center, rgba(8,14,21,.88), rgba(4,8,12,.97));
-    opacity:0;transition:opacity .18s ease;cursor:pointer}
-  .cine[hidden]{display:none}
-  .cine.show{opacity:1}
-  .cine-box{width:min(86vw,560px);text-align:center;padding:20px}
-  .cine-kicker{font-family:var(--mono);font-size:10px;color:#7d8ea3;letter-spacing:.3em}
-  .cine-title{font-size:34px;font-weight:700;letter-spacing:.14em;color:#e9f1fa;margin:10px 0 4px;
-    text-shadow:0 0 24px rgba(242,181,68,.35);animation:cineIn .5s ease}
-  .cine-list{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
-  .cine-atk{font-family:var(--mono);font-size:10px;padding:4px 9px;border:1px solid #2b3a4d;
-    border-radius:5px;color:#ffb0a0;background:#160d0f;animation:cineIn .5s ease .12s backwards}
-  .cine-boss{margin-top:10px;font-family:var(--mono);font-size:13px;color:#ff6a5a;letter-spacing:.24em;
-    animation:bossPulse 1.1s ease-in-out infinite}
-  @keyframes bossPulse{0%,100%{opacity:.55}50%{opacity:1}}
-  .cine-skip{margin-top:14px;font-size:9px;color:#4d5f74;letter-spacing:.16em}
-  @keyframes cineIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-
-  .stars{display:flex;gap:3px;align-items:center;margin:6px 0 2px}
-  .stars .st{font-size:15px;color:#3a4a5e}
-  .stars .st.on{color:#f2b544;text-shadow:0 0 10px rgba(242,181,68,.5)}
-  .stars .st-note{font-size:10px;color:#7d8ea3;margin-left:7px}
-  .share-img{display:block;width:min(100%,420px);border:1px solid var(--line);border-radius:8px;margin:10px auto}
 </style>
 </head>
 <body>
@@ -1179,13 +1098,9 @@
     <div class="mapwrap">
       <div class="map-legend"><b>красным</b> — маршрут атаки · клик по узлу — выбрать</div>
       <div class="view-toggle" id="viewToggle"></div>
-      <button class="vt audit" id="auditBtn" data-act="audit" title="Аудит: подсветить узлы на маршруте без защиты (A)">АУДИТ</button>
       <div class="map-alert" id="mapAlert"></div>
       <svg id="map" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
-      <canvas id="fx"></canvas>
-      <div class="dock" id="dock" hidden></div>
     </div>
-    <div class="ticker"><span class="tk-dot">●</span><span id="tickerText">…</span></div>
     <div class="inspector" id="inspector"></div>
     <div class="arsenal-wrap">
       <div class="cats" id="cats"></div>
@@ -1200,7 +1115,6 @@
 <div id="toasts"></div>
 <div id="vignette"></div>
 <div id="banner"></div>
-<div class="cine" id="cine" hidden></div>
 <div id="nodeTip" class="node-tip"></div>
 
 <script>
@@ -1854,12 +1768,12 @@ const DIFFICULTY = {
             desc:"Меньше бюджета, сильнее атаки, дороже ремонт." },
 };
 
-const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false, music:true, voice:false };
+const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false };
 
 /* ============================ ДОСТИЖЕНИЯ ============================ */
 
 const STATS_KEY = "perimeter.stats.v2";
-const DEFAULT_STATS = { wins:0, bestScore:0, bestWave:0, stopped:0, hints:0, achievements:{}, opBest:{}, opStars:{} };
+const DEFAULT_STATS = { wins:0, bestScore:0, bestWave:0, stopped:0, hints:0, achievements:{}, opBest:{} };
 
 function loadStats(){
   try{
@@ -1868,10 +1782,9 @@ function loadStats(){
     return Object.assign({}, DEFAULT_STATS, d, {
       achievements: Object.assign({}, d.achievements || {}),
       opBest: Object.assign({}, d.opBest || {}),
-      opStars: Object.assign({}, d.opStars || {}),
     });
   }catch(e){}
-  return Object.assign({}, DEFAULT_STATS, { achievements:{}, opBest:{}, opStars:{} });
+  return Object.assign({}, DEFAULT_STATS, { achievements:{}, opBest:{} });
 }
 function saveStats(){
   try{ localStorage.setItem(STATS_KEY, JSON.stringify(stats)); }catch(e){}
@@ -1948,12 +1861,6 @@ const state = {
   hintsSeen: [],
   hintsDone: [],
   activeHint: null,
-  stars: [],
-  buildHints: 0,
-  waveDebuff: 0,
-  liveCut: 0,
-  cards: null,
-  audit: false,
 };
 
 const NS = "http://www.w3.org/2000/svg";
@@ -2006,480 +1913,7 @@ const SFX = {
   wave(){ tone(300, .12, "sine", .05); tone(450, .16, "sine", .05, .1); },
   win(){ [523,659,784,1046].forEach((f,i) => tone(f, .22, "triangle", .05, i*.12)); },
   lose(){ [330,262,196,147].forEach((f,i) => tone(f, .3, "sawtooth", .05, i*.16)); },
-  phase(){ tone(220, .18, "sawtooth", .05); tone(165, .24, "sawtooth", .05, .12); },
-  siren(){ [440, 330, 440, 330].forEach((f, i) => tone(f, .16, "square", .04, i * .17)); },
 };
-
-/* ============================ FX-СЛОЙ · ЖИВАЯ КАРТА ============================ */
-
-const FX = (() => {
-  let cv = null, ctx = null, W = 1, H = 1, sx = 1, sy = 1;
-  let ambient = [], sparks = [], rings = [], raf = 0, last = 0, spawnAcc = 0;
-  const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  function resize(){
-    if(!cv) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const r = cv.parentElement.getBoundingClientRect();
-    W = Math.max(1, Math.round(r.width));
-    H = Math.max(1, Math.round(r.height));
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sx = W / 1000;
-    sy = H / 640;
-  }
-
-  function active(){ return !!settings.effects && !document.hidden && !!ctx; }
-
-  function hotEdges(){
-    const set = new Set();
-    if(state.wave < WAVES.length){
-      WAVES[state.wave].atk.forEach(t => {
-        const p = ATTACKS[t].path;
-        for(let i = 0; i < p.length - 1; i++){
-          if(nodeInView(p[i], state.view) && nodeInView(p[i + 1], state.view)){
-            set.add(p[i] + "-" + p[i + 1]);
-          }
-        }
-      });
-    }
-    return set;
-  }
-
-  function spawnAmbient(dt){
-    spawnAcc += dt;
-    if(spawnAcc < 240 || ambient.length > 22){ if(spawnAcc > 600) spawnAcc = 0; return; }
-    spawnAcc = 0;
-    const edges = EDGES[state.view] || [];
-    if(!edges.length) return;
-    const hot = hotEdges();
-    const e = edges[Math.floor(Math.random() * edges.length)];
-    const A = (POS[state.view] || {})[e[0]], B = (POS[state.view] || {})[e[1]];
-    if(!A || !B) return;
-    const rev = Math.random() < .5;
-    const a = rev ? B : A, b = rev ? A : B;
-    const isHot = hot.has(e[0] + "-" + e[1]) || hot.has(e[1] + "-" + e[0]);
-    ambient.push({
-      x: a[0], y: a[1],
-      vx: (b[0] - a[0]) / 1500, vy: (b[1] - a[1]) / 1500,
-      life: 1500, max: 1500,
-      hot: isHot,
-    });
-  }
-
-  function tick(ts){
-    raf = requestAnimationFrame(tick);
-    if(!ctx) return;
-    const dt = Math.min(50, ts - (last || ts));
-    last = ts;
-    if(!active()){
-      if(ambient.length || sparks.length || rings.length){
-        ambient = []; sparks = []; rings = [];
-        ctx.clearRect(0, 0, W, H);
-      }
-      return;
-    }
-    ctx.clearRect(0, 0, W, H);
-    if(!REDUCED) spawnAmbient(dt);
-
-    ambient = ambient.filter(p => {
-      p.life -= dt;
-      if(p.life <= 0) return false;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      const k = p.life / p.max;
-      ctx.globalAlpha = (p.hot ? .85 : .55) * Math.sin(Math.PI * (1 - k));
-      ctx.fillStyle = p.hot ? "#ff5f5f" : "#4a86b8";
-      ctx.beginPath();
-      ctx.arc(p.x * sx, p.y * sy, p.hot ? 2.3 : 1.8, 0, 6.2832);
-      ctx.fill();
-      return true;
-    });
-
-    sparks = sparks.filter(p => {
-      p.life -= dt;
-      if(p.life <= 0) return false;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      const k = p.life / p.max;
-      ctx.globalAlpha = k;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 2.4 * k + .4, 0, 6.2832);
-      ctx.fill();
-      return true;
-    });
-
-    rings = rings.filter(p => {
-      p.life -= dt;
-      if(p.life <= 0) return false;
-      const k = p.life / p.max;
-      p.r += dt * .09;
-      ctx.globalAlpha = k;
-      ctx.strokeStyle = p.color;
-      ctx.lineWidth = 2 * k + .3;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-      ctx.stroke();
-      return true;
-    });
-
-    ctx.globalAlpha = 1;
-  }
-
-  function nodePos(id){
-    const p = (POS[state.view] || {})[id];
-    return p ? [p[0] * sx, p[1] * sy] : null;
-  }
-
-  function spark(id, color){
-    if(!active()) return;
-    const p = nodePos(id);
-    if(!p) return;
-    for(let i = 0; i < 10; i++){
-      const a = Math.random() * 6.2832, v = .05 + Math.random() * .12;
-      sparks.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 420, max: 420, color: color || "#7ef0b0" });
-    }
-    if(sparks.length > 160) sparks.splice(0, sparks.length - 160);
-  }
-
-  function burst(id){
-    if(!active()) return;
-    const p = nodePos(id);
-    if(!p) return;
-    rings.push({ x: p[0], y: p[1], r: 6, life: 520, max: 520, color: "#ff5f5f" });
-    for(let i = 0; i < 16; i++){
-      const a = Math.random() * 6.2832, v = .08 + Math.random() * .16;
-      sparks.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 560, max: 560, color: "#ff8a7a" });
-    }
-    if(sparks.length > 160) sparks.splice(0, sparks.length - 160);
-  }
-
-  function init(){
-    cv = document.getElementById("fx");
-    if(!cv) return;
-    ctx = cv.getContext("2d");
-    resize();
-    window.addEventListener("resize", resize);
-    raf = requestAnimationFrame(tick);
-  }
-
-  return { init, resize, spark, burst, nodePos, live: () => active() };
-})();
-
-/* ============================ ЭМБИЕНТ · АДАПТИВНЫЙ ГУЛ ============================ */
-
-const Music = (() => {
-  let master = null, built = false;
-
-  function build(){
-    const c = ensureAudio();
-    if(!c || built) return;
-    built = true;
-    master = c.createGain();
-    master.gain.value = 0;
-    master.connect(c.destination);
-    const mk = (freq, type, vol) => {
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = type;
-      o.frequency.value = freq;
-      g.gain.value = vol;
-      o.connect(g).connect(master);
-      o.start();
-    };
-    mk(55, "sine", .5);
-    mk(110.4, "triangle", .2);
-    const lfo = c.createOscillator(), lg = c.createGain();
-    lfo.frequency.value = .08;
-    lg.gain.value = .012;
-    lfo.connect(lg).connect(master.gain);
-    lfo.start();
-  }
-
-  function ramp(v, t){
-    if(!master) return;
-    const c = master.context;
-    try{
-      master.gain.cancelScheduledValues(c.currentTime);
-      master.gain.setTargetAtTime(v, c.currentTime, t || .8);
-    }catch(e){}
-  }
-
-  function setPhase(p){
-    build();
-    if(!master) return;
-    if(!settings.sound || !settings.music){ ramp(0, .4); return; }
-    if(p === "resolve") ramp(.05, .6);
-    else ramp(.02, 1.4);
-  }
-
-  return { setPhase };
-})();
-
-/* ============================ ГОЛОС КИРЫ ============================ */
-
-function speak(text){
-  if(!settings.voice || !("speechSynthesis" in window)) return;
-  try{
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ru-RU";
-    u.rate = 1.03;
-    u.pitch = .8;
-    u.volume = .95;
-    const v = (window.speechSynthesis.getVoices() || [])
-      .find(x => (x.lang || "").toLowerCase().indexOf("ru") === 0);
-    if(v) u.voice = v;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
-
-/* ============================ КИНО-ИНТРО ВОЛНЫ ============================ */
-
-function cineIntro(waveNum, atks, boss, level){
-  return new Promise(resolve => {
-    const el = document.getElementById("cine");
-    if(!el || !settings.effects){ resolve(); return; }
-    let timer = 0;
-    const done = () => {
-      clearTimeout(timer);
-      el.classList.remove("show");
-      el.onclick = null;
-      setTimeout(() => { el.hidden = true; el.innerHTML = ""; resolve(); }, 170);
-    };
-    el.hidden = false;
-    el.innerHTML = '<div class="cine-box">' +
-      '<div class="cine-kicker">' + esc(currentOp().full.toUpperCase()) + ' · ВОЛНА ' + waveNum + '</div>' +
-      '<div class="cine-title">ФАЗА АТАКИ</div>' +
-      '<div class="cine-list">' + atks.map(t => {
-        const a = ATTACKS[t];
-        return '<span class="cine-atk">' + esc(a.code) + " · " + esc(a.name) + '</span>';
-      }).join("") + '</div>' +
-      (boss ? '<div class="cine-boss">⚠ УГРОЗА УРОВНЯ ' + level + " · БОСС-ВОЛНА</div>" : "") +
-      '<div class="cine-skip">НАЖМИТЕ, ЧТОБЫ ПРОПУСТИТЬ</div>' +
-      '</div>';
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("show")));
-    timer = setTimeout(done, (boss ? 2500 : 1650) / (settings.anim || 1));
-    el.onclick = done;
-  });
-}
-
-/* ============================ РЕАКТИВНЫЕ ДЕЙСТВИЯ ============================ */
-
-function renderDock(){
-  const el = document.getElementById("dock");
-  if(!el) return;
-  if(state.phase !== "resolve" || !state.cards){ el.hidden = true; el.innerHTML = ""; return; }
-  const c = state.cards;
-  const card = (k, code, name, desc) =>
-    '<button class="dock-card' + (c[k] ? " used" : "") + '" data-card="' + k + '"' + (c[k] ? " disabled" : "") + '>' +
-      '<span class="dc-code">' + code + '</span>' +
-      '<span class="dc-name">' + name + '</span>' +
-      '<span class="dc-desc">' + desc + '</span>' +
-    '</button>';
-  el.hidden = false;
-  el.innerHTML = '<span class="dock-lbl">РЕАКЦИЯ</span>' +
-    card("cut", "ALT · Q", "Перехват", "−4 HP текущей атаке") +
-    card("iso", "ISO · W", "Изоляция", "−3 HP остальным атакам волны") +
-    card("evac", "BKP · E", "Резерв", "+6 к самому низкому К/Ц/Д");
-}
-
-function playCard(k){
-  if(state.phase !== "resolve" || !state.cards || state.cards[k]) return;
-  state.cards[k] = true;
-  if(k === "cut"){
-    state.liveCut = (state.liveCut || 0) + 4;
-    toast("Перехват: текущая атака теряет 4 HP.");
-    log("ok", "Реактивное действие: перехват управления (−4 HP)");
-  } else if(k === "iso"){
-    state.waveDebuff = (state.waveDebuff || 0) + 3;
-    toast("Изоляция сегмента: оставшиеся атаки волны ослаблены.");
-    log("ok", "Реактивное действие: изоляция сегмента (−3 HP атакам волны)");
-  } else if(k === "evac"){
-    const low = ["c", "i", "a"].reduce((m, x) => state.cia[x] < state.cia[m] ? x : m, "c");
-    state.cia[low] = Math.min(100, state.cia[low] + 6);
-    toast("Резервная копия: " + PROP_FULL[low] + " +6.");
-    log("ok", "Реактивное действие: резервное восстановление (+6 " + PROP[low] + ")");
-    renderHud();
-  }
-  SFX.install();
-  renderDock();
-}
-
-/* ============================ АУДИТ ДЫР ============================ */
-
-function gapNodes(){
-  if(state.wave >= WAVES.length) return [];
-  const out = new Set();
-  WAVES[state.wave].atk.forEach(t => {
-    (ATTACKS[t].path || []).forEach(id => {
-      if(NODES[id] && NODES[id].slots > 0 && !(state.placed[id] || []).length) out.add(id);
-    });
-  });
-  return [...out];
-}
-
-function toggleAudit(){
-  state.audit = !state.audit;
-  const btn = document.getElementById("auditBtn");
-  if(btn) btn.classList.toggle("on", state.audit);
-  if(state.audit){
-    const gaps = gapNodes();
-    toast(gaps.length
-      ? "Без защиты на маршруте: " + gaps.map(id => NODES[id].name).join(", ") + "."
-      : "На маршруте следующей волны дыр нет.", gaps.length ? "bad" : "ok");
-  }
-  renderMap();
-}
-
-/* ============================ ТИКЕР НОВОСТЕЙ ============================ */
-
-const TICKER_LINES = [
-  "Кира: босс-волны приходят каждую пятую. Держите резерв бюджета.",
-  "Кира: реактивные действия — по одному на волну. Тратьте с умом.",
-  "Дежурный: скан портов на периметре продолжается, сигнатуры обновлены.",
-  "Хранилище логов: зафиксировано три попытки подбора пароля к VPN.",
-  "Совет: MFA закрывает и подбор паролей, и кражу учётных данных.",
-  "Новости: шифровальщики снова в топе отчётов CERT за квартал.",
-  "Плановый патч в ночь на четверг. Не откладывайте обновления.",
-  "Совет: аппаратный уровень часто забывают — проверьте прошивки.",
-  "Кира: щиты вокруг узла — это ваши средства. Пустой узел — дыра.",
-  "Новости: регулятор ужесточает требования к резервным копиям.",
-  "Дежурный: курьер с коробкой серверов — проверить пломбы на складе.",
-  "Совет: камеры и охрана вместе работают лучше, чем по одиночке.",
-  "Кира: если маршрут красный в двух контурах — проверьте оба.",
-];
-
-function installedTotal(){
-  return Object.values(state.placed).reduce((s, a) => s + a.length, 0);
-}
-
-function tickerText(){
-  const pool = TICKER_LINES.slice();
-  pool.push("Смена " + clockStr() + " · бюджет " + state.budget + " ₽ · на периметре " +
-    installedTotal() + " средств · отбито атак: " + state.nullified);
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function startTicker(){
-  const set = () => {
-    const n = document.getElementById("tickerText");
-    if(!n) return;
-    n.classList.remove("swap");
-    void n.offsetWidth;
-    n.textContent = tickerText();
-    n.classList.add("swap");
-  };
-  set();
-  setInterval(set, 7000);
-}
-
-/* ============================ КАРТОЧКА РЕЗУЛЬТАТА ============================ */
-
-function starSum(){ return (state.stars || []).reduce((s, n) => s + (n || 0), 0); }
-function starMax(){ return (state.stars || []).length * 3; }
-
-function buildShareCard(){
-  const c = document.createElement("canvas");
-  c.width = 640;
-  c.height = 360;
-  const x = c.getContext("2d");
-  x.fillStyle = "#0a1119";
-  x.fillRect(0, 0, 640, 360);
-  x.strokeStyle = "rgba(34,56,82,.5)";
-  x.lineWidth = 1;
-  for(let i = 40; i < 640; i += 40){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 360); x.stroke(); }
-  for(let i = 40; i < 360; i += 40){ x.beginPath(); x.moveTo(0, i); x.lineTo(640, i); x.stroke(); }
-  x.strokeStyle = "#2b3f57";
-  x.strokeRect(10, 10, 620, 340);
-
-  x.fillStyle = "#f2b544";
-  x.font = "700 30px 'Segoe UI', Arial, sans-serif";
-  x.fillText("◈ ПЕРИМЕТР", 34, 66);
-  x.fillStyle = "#7d8ea3";
-  x.font = "12px 'Segoe UI', Arial, sans-serif";
-  x.fillText("SOC «СТАБИЛЬНОСТЬ-С» · карточка смены", 34, 88);
-
-  x.fillStyle = "#e9f1fa";
-  x.font = "600 22px 'Segoe UI', Arial, sans-serif";
-  x.fillText(currentOp().full, 34, 132);
-
-  const st = starSum(), sm = starMax();
-  x.fillStyle = "#f2b544";
-  x.font = "700 22px 'Segoe UI', Arial, sans-serif";
-  x.fillText("★".repeat(Math.min(3, Math.round(sm ? (st / sm) * 3 : 0))) + "☆".repeat(3 - Math.min(3, Math.round(sm ? (st / sm) * 3 : 0))), 34, 168);
-  x.fillStyle = "#7d8ea3";
-  x.font = "11px 'Segoe UI', Arial, sans-serif";
-  x.fillText("звёзды смены: " + st + " из " + sm, 110, 167);
-
-  const rows = [
-    ["Волн пройдено", state.wave + (state.won ? "" : "")],
-    ["К / Ц / Д", state.cia.c + " / " + state.cia.i + " / " + state.cia.a],
-    ["Советов Киры", String(state.hintsUsed || 0)],
-    ["Отбито атак", String(state.nullified || 0)],
-  ];
-  x.font = "12px 'Segoe UI', Arial, sans-serif";
-  rows.forEach((r, i) => {
-    const y = 208 + i * 24;
-    x.fillStyle = "#7d8ea3";
-    x.fillText(r[0], 34, y);
-    x.fillStyle = "#dfe9f4";
-    x.fillText(r[1], 190, y);
-  });
-
-  x.fillStyle = "#4d5f74";
-  x.font = "11px 'Segoe UI', Arial, sans-serif";
-  x.fillText(new Date().toLocaleDateString("ru-RU") + " · seed: " + (state.stormSeed || "—") +
-    " · сложность: " + diff().name, 34, 326);
-  x.fillStyle = "#3ddc84";
-  x.font = "700 12px 'Segoe UI', Arial, sans-serif";
-  x.fillText(state.won ? "ПЕРИМЕТР ВЫСТОЯЛ" : "ПЕРИМЕТР ПАЛ НА ВОЛНЕ " + (state.wave + 1), 420, 66);
-  return c;
-}
-
-function shareCard(){
-  try{
-    const c = buildShareCard();
-    const url = c.toDataURL("image/png");
-    openModal(
-      '<div class="kicker">КАРТОЧКА СМЕНЫ</div>' +
-      '<h2>Можно сохранить или отправить</h2>' +
-      '<img class="share-img" alt="Карточка результата смены" src="' + url + '">' +
-      '<div class="modal-actions">' +
-        '<a class="btn ghost" download="perimeter-card.png" href="' + url + '">Скачать PNG</a>' +
-        '<button class="btn ghost" data-act="copy-seed">Копировать код смены</button>' +
-        '<button class="btn primary" data-act="close">Готово</button>' +
-      '</div>'
-    );
-  }catch(e){
-    toast("Не удалось собрать карточку.", "bad");
-  }
-}
-
-function shiftCode(){
-  return "ПЕРИМЕТР · " + currentOp().name + " · волн: " + state.wave +
-    " · ★ " + starSum() + "/" + starMax() + " · К/Ц/Д " + state.cia.c + "/" + state.cia.i + "/" + state.cia.a +
-    " · seed: " + (state.stormSeed || "—");
-}
-
-function copySeed(){
-  const code = shiftCode();
-  const done = () => toast("Код смены скопирован.", "ok");
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code).then(done, () => fallbackCopy(code, done));
-  } else fallbackCopy(code, done);
-}
-
-function fallbackCopy(text, done){
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  try{ document.execCommand("copy"); done(); }
-  catch(e){ toast("Не удалось скопировать — выделите текст вручную.", "bad"); }
-  ta.remove();
-}
 
 /* ============================ СОХРАНЕНИЕ ============================ */
 
@@ -2503,7 +1937,6 @@ function saveGame(){
       stormSeed: state.stormSeed, difficulty: settings.difficulty, hintsUsed: state.hintsUsed,
       hintsSeen: state.hintsSeen || [], hintsDone: state.hintsDone || [],
       activeHint: state.activeHint || null,
-      stars: state.stars || [], buildHints: state.buildHints || 0,
     }));
   }catch(e){}
 }
@@ -2531,11 +1964,6 @@ function loadGame(){
     state.hintsSeen = Array.isArray(d.hintsSeen) ? d.hintsSeen : [];
     state.hintsDone = Array.isArray(d.hintsDone) ? d.hintsDone : [];
     state.activeHint = d.activeHint && typeof d.activeHint === "object" ? d.activeHint : null;
-    state.stars = Array.isArray(d.stars) ? d.stars : [];
-    state.buildHints = d.buildHints || 0;
-    state.waveDebuff = 0;
-    state.liveCut = 0;
-    state.cards = null;
     state.phase = "build";
     state.node = null;
     state.history = [];
@@ -2768,15 +2196,6 @@ function renderMap(){
     const sel = state.node === id ? " sel" : "";
     const hint = firstHints && id === "perim" ? " hint" : "";
     const hotNode = hotNodes.has(id) ? " hotnode" : "";
-    const gap = state.audit && n.slots > 0 && !inst.length && hotNodes.has(id) ? " gap" : "";
-
-    const shields = inst.length ? '<g class="shields">' + inst.map((t, i) => {
-      const ang = (i / inst.length) * 6.2832 - 1.5708;
-      const col = (CATS[TOOLS[t].cat] || {}).color || "#3ddc84";
-      return '<circle class="sh" cx="' + (Math.cos(ang) * 46).toFixed(1) +
-        '" cy="' + (Math.sin(ang) * 46).toFixed(1) + '" r="3.4" fill="#0d1b16" stroke="' + col + '"/>';
-    }).join("") +
-      '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/></g>' : "";
 
     const badges = inst.map((t, i) => {
       const bx = -((inst.length - 1) * 30) / 2 + i * 30;
@@ -2793,13 +2212,12 @@ function renderMap(){
         }).join("")
       : "";
 
-    return '<g class="node t-' + n.type + sel + hint + hotNode + gap + '" data-node="' + id + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
+    return '<g class="node t-' + n.type + sel + hint + hotNode + '" data-node="' + id + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
       '<title>' + esc(n.name + " — " + inst.length + "/" + n.slots + " слотов") + '</title>' +
       '<rect class="nbox" x="-62" y="-30" width="124" height="60" rx="10"/>' +
       '<text class="n-name" y="-3">' + esc(n.name) + '</text>' +
       '<text class="n-sub" y="15">' + esc(n.sub) + '</text>' +
-      slotDots + badges + shields +
-      (gap ? '<text class="gap-i" y="-40">!</text>' : "") + '</g>';
+      slotDots + badges + '</g>';
   }).join("");
 
   const viewMeta = VIEWS.find(v => v.id === view) || VIEWS[0];
@@ -3134,23 +2552,10 @@ function floatText(nodePos, text, kind){
 }
 
 function pulse(nodeId, kind){
-  if(kind === "hit") FX.spark(nodeId);
-  else if(kind === "breach") FX.burst(nodeId);
   const g = document.querySelector('[data-node="' + nodeId + '"]');
   if(!g) return;
   g.classList.add(kind);
   setTimeout(() => g.classList.remove(kind), 600);
-}
-
-function markEncrypted(nodeId){
-  const g = document.querySelector('[data-node="' + nodeId + '"]');
-  if(!g || g.querySelector(".lock")) return;
-  g.classList.add("encrypted");
-  const t = document.createElementNS(NS, "text");
-  t.setAttribute("class", "lock");
-  t.setAttribute("y", "-38");
-  t.textContent = "▓";
-  g.appendChild(t);
 }
 
 async function runAttack(atk){
@@ -3169,25 +2574,17 @@ async function runAttack(atk){
 
   const netClass = atk.layer === "hw" || state.view === "hw" ? "hw"
     : (atk.vector && atk.vector.indexOf("Физическ") === 0) ? "phys" : "net";
-  const SIG = { ddos:1, ransom:1, apt:1, phishing:1 };
   const g = document.createElementNS(NS, "g");
-  g.setAttribute("class", "token " + netClass + " p-" + atk.prop + (SIG[atk.type] ? " sig-" + atk.type : ""));
+  g.setAttribute("class", "token " + netClass + " p-" + atk.prop);
   g.style.transform = "translate(" + start[0] + "px," + start[1] + "px)";
-  let inner = '<circle r="15"></circle><circle class="ring" r="15"></circle>' +
+  g.innerHTML = '<circle r="15"></circle><circle class="ring" r="15"></circle>' +
     '<text y="4">' + esc(atk.code) + '</text>';
-  if(atk.type === "ddos") inner += '<circle class="mini" cx="-24" cy="7" r="4"></circle>' +
-    '<circle class="mini" cx="25" cy="-9" r="4"></circle>' +
-    '<circle class="mini" cx="7" cy="25" r="4"></circle>';
-  if(atk.type === "phishing") inner += '<rect class="env" x="-7" y="15" width="14" height="9" rx="1.5"></rect>';
-  g.innerHTML = inner;
   layer.appendChild(g);
   await wait(180);
 
   let hp = atk.hp;
   let stoppedAt = null;
   let tokenAt = seq[0] || null;
-  let phase2 = false;
-  let lastVisited = null;
 
   for(let i = 0; i < atk.path.length; i++){
     const id = atk.path[i];
@@ -3195,23 +2592,9 @@ async function runAttack(atk){
     const p = visible ? pos[id] : null;
 
     if(visible && tokenAt && id !== tokenAt){
-      if(atk.type === "ransom" && lastVisited) markEncrypted(lastVisited);
       g.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
       tokenAt = id;
       await wait(450);
-    }
-    lastVisited = id;
-
-    if(state.liveCut > 0){
-      const cut = state.liveCut;
-      state.liveCut = 0;
-      hp -= cut;
-      if(p) floatText(p, "−" + cut, "def");
-      FX.spark(id, "#f2b544");
-      SFX.hit();
-      log("ok", "Реактивный перехват: −" + cut + " к прочности атаки");
-      await wait(220);
-      if(hp <= 0){ stoppedAt = id; break; }
     }
 
     const dmg = nodeDamage(id, atk.type);
@@ -3222,17 +2605,6 @@ async function runAttack(atk){
       SFX.hit();
       log("ok", "СЗИ на «" + NODES[id].name + "»: −" + dmg + " к прочности атаки");
       await wait(280);
-      if(atk.boss && !phase2 && hp > 0 && hp <= Math.ceil(atk.hp / 2)){
-        phase2 = true;
-        hp = Math.ceil(atk.hp * .55);
-        g.classList.add("phase2");
-        if(p) floatText(p, "ФАЗА 2", "def");
-        FX.burst(id);
-        log("warn", atk.name + ": вторая фаза — атака меняет тактику");
-        toast("Босс переходит во вторую фазу!", "bad");
-        SFX.phase();
-        await wait(320);
-      }
       if(hp <= 0){ stoppedAt = id; break; }
     }
   }
@@ -3248,7 +2620,6 @@ async function runAttack(atk){
     }
     applyDamage(atk.prop, dmgToCia);
     const last = atk.path[atk.path.length - 1];
-    if(atk.type === "ransom") markEncrypted(last);
     const lp = pos[last] || null;
     if(lp) floatText(lp, "−" + dmgToCia + " " + PROP[atk.prop], atk.prop);
     pulse(last, "breach");
@@ -3256,7 +2627,6 @@ async function runAttack(atk){
     flashScreen(false);
     shakeStage();
     log("bad", atk.name + ": прорыв, −" + dmgToCia + " " + PROP_FULL[atk.prop]);
-    speak("Прорыв. Минус " + dmgToCia + ", " + PROP_FULL[atk.prop] + ".");
     renderHud();
   } else {
     flashScreen(true);
@@ -3287,50 +2657,29 @@ async function startWave(){
     toast("Активный совет снят до следующей волны. Новый — по кнопке «✦ СОВЕТ».");
   }
   Tutorial.notify("wave-start");
-  const waveNum = state.wave + 1;
-  const boss = waveNum % 5 === 0;
-  const level = Math.max(1, Math.floor(waveNum / 5));
-  const hintsThisWave = Math.max(0, (state.hintsUsed || 0) - (state.buildHints || 0));
   state.minutes += 5;
-  state.cards = { cut:false, iso:false, evac:false };
-  state.waveDebuff = 0;
-  state.liveCut = 0;
   SFX.wave();
-  if(boss) SFX.siren();
-  announce("ВОЛНА " + waveNum, currentOp().name + (boss ? " · БОСС-ВОЛНА" : ""));
-  speak("Волна " + waveNum + (boss ? ". Угроза высокого уровня." : "."));
+  announce("ВОЛНА " + (state.wave + 1), currentOp().name);
   renderAll();
-  log("warn", "Волна " + waveNum + ": атака началась" + (boss ? " · босс-волна, уровень " + level : ""));
+  log("warn", "Волна " + (state.wave + 1) + ": атака началась");
   renderLog();
-  Music.setPhase("resolve");
-  renderDock();
-  const wrap = document.querySelector(".mapwrap");
-  if(wrap && boss) wrap.classList.add("boss-air");
 
   if(currentOp().endless) ensureEndlessWaves(12);
   const wave = WAVES[state.wave];
   if(!wave){ toast("Не удалось загрузить волну. Обновите страницу.", "bad"); state.phase = "build"; renderAll(); return; }
   const results = [];
 
-  await cineIntro(waveNum, wave.atk, boss, level);
-
   for(const type of wave.atk){
     const base = ATTACKS[type];
-    const hp = Math.max(1, Math.round(base.hp * wave.hp * (boss ? 1.6 : 1)) - (state.waveDebuff || 0));
-    const dmg = Math.max(1, Math.round(base.dmg * wave.dmg * diff().dmg * currentOp().dmgMul * (boss ? 1.1 : 1)));
-    const res = await runAttack({ ...base, type, hp, dmg, boss });
+    const hp = Math.max(1, Math.round(base.hp * wave.hp));
+    const dmg = Math.max(1, Math.round(base.dmg * wave.dmg * diff().dmg * currentOp().dmgMul));
+    const res = await runAttack({ ...base, type, hp, dmg });
     results.push(res);
     if(state.defeated) break;
   }
 
-  if(wrap) wrap.classList.remove("boss-air");
-  state.cards = null;
-  renderDock();
-  Music.setPhase("build");
-
   state.phase = "build";
   renderHud();
-  state.buildHints = state.hintsUsed || 0;
 
   const stopped = results.filter(r => !r.leaked).length;
   state.nullified += stopped;
@@ -3351,12 +2700,6 @@ async function startWave(){
   }
 
   const damaged = results.some(r => r.leaked);
-  let stars = 0;
-  if(!state.defeated){
-    stars = 1 + (damaged ? 0 : 1) + (hintsThisWave > 0 ? 0 : 1);
-  }
-  state.stars = Array.isArray(state.stars) ? state.stars : [];
-  state.stars.push(stars);
   state.wave++;
   recordBest(state.operation, 0, state.wave);
   if(!damaged){
@@ -3385,7 +2728,6 @@ async function startWave(){
     if(state.hintsUsed === 0) unlock("no_hints");
     if(state.cia.c === 100 && state.cia.i === 100 && state.cia.a === 100) unlock("perfect");
     recordBest(state.operation, score, WAVES.length);
-    stats.opStars[state.operation] = Math.max(stats.opStars[state.operation] || 0, starSum());
     saveStats();
     clearSave();
     renderAll();
@@ -3395,13 +2737,13 @@ async function startWave(){
     return;
   }
 
-  const reward = diff().reward + currentOp().rewardBonus + (damaged ? 0 : 10) + (boss ? diff().reward : 0);
+  const reward = diff().reward + currentOp().rewardBonus + (damaged ? 0 : 10);
   state.budget += reward;
 
   saveStats();
   renderAll();
   saveGame();
-  showDebrief(results, reward, damaged, { boss, stars, hintsThisWave });
+  showDebrief(results, reward, damaged);
 }
 
 /* ============================ ЭКРАНЫ ============================ */
@@ -3491,15 +2833,7 @@ document.addEventListener("mouseleave", () => {
   if(tip) tip.style.opacity = 0;
 });
 
-function showDebrief(results, reward, damaged, meta){
-  meta = meta || {};
-  const stars = meta.stars == null ? 0 : meta.stars;
-  const starNote = stars === 3 ? "чистая волна, без советов — идеально"
-    : stars === 2 ? (damaged ? "волна с уроном, советы не тратились" : "чистая волна, совет был использован")
-    : stars === 1 ? "волна отбита" : "периметр пострадал";
-  const starHtml = '<div class="stars">' + [1, 2, 3].map(n =>
-    '<span class="st' + (n <= stars ? " on" : "") + '">★</span>').join("") +
-    '<span class="st-note">' + esc(starNote) + '</span></div>';
+function showDebrief(results, reward, damaged){
   const lessonAtk = results.find(r => r.leaked) || results[0];
   const lesson = ATTACKS[lessonAtk.atk.type].lesson;
   const rows = results.map(r => {
@@ -3515,13 +2849,11 @@ function showDebrief(results, reward, damaged, meta){
   openModal(
     '<div class="kicker">' + esc(currentOp().name.toUpperCase()) + ' · ИТОГ ВОЛНЫ ' + state.wave + '</div>' +
     '<h2>' + (damaged ? "Волна прорвана" : "Волна отбита") + '</h2>' +
-    starHtml +
-    (meta.boss ? '<div class="res-row"><span>Босс-волна</span><span class="ok">отражена · двойная премия</span></div>' : "") +
     rows +
     '<div class="lesson"><b>УРОК</b>' + esc(lesson) + '</div>' +
     kiraDebriefNote(results, damaged) +
     '<p class="none">Бюджет пополнен на ' + reward + ' ₽' +
-      (meta.boss ? " (босс-волна: двойная премия)" : damaged ? " (без бонуса за чистую волну)" : " (включая бонус за чистую волну)") +
+      (damaged ? " (без бонуса за чистую волну)" : " (включая бонус за чистую волну)") +
       (state.hintsUsed ? " · подсказок у Киры: " + state.hintsUsed : "") + '.</p>' +
     (state.wave < WAVES.length
       ? '<p class="none">Следующая волна: <b style="color:#b9c7d8">' +
@@ -3534,7 +2866,6 @@ function showDebrief(results, reward, damaged, meta){
 
 function showDefeat(){
   if(Tutorial.active) Tutorial.abort("Смена провалена. Обучение остановлено — начни смену заново.");
-  speak("Периметр пал. Смена окончена.");
   const prop = state.cia.c === 0 ? "c" : state.cia.i === 0 ? "i" : "a";
   const retryLine = currentOp().endless
     ? "Волна " + (state.wave + 1) + " · бесконечный режим · личный рекорд: " +
@@ -3547,7 +2878,6 @@ function showDefeat(){
     '<p class="none">' + retryLine + (state.hintsUsed ? " Подсказок у Киры: " + state.hintsUsed + "." : "") + '</p>' +
     kiraDefeatNote() +
     '<div class="modal-actions">' +
-      '<button class="btn ghost" data-act="share-card">Карточка результата</button>' +
       '<button class="btn ghost" data-act="ops">Другая операция</button>' +
       '<button class="btn primary" data-act="restart">Начать заново</button>' +
     '</div>',
@@ -3561,14 +2891,10 @@ function showVictory(){
   const hintPenalty = (state.hintsUsed || 0) * 3;
   const score = Math.max(0, sum + state.budget - hintPenalty);
   const grade = score >= 480 ? "Отлично" : score >= 380 ? "Зачёт" : "На грани";
-  speak("Смена завершена. Периметр выстоял.");
 
   openModal(
     '<div class="kicker">' + esc(currentOp().full.toUpperCase()) + ' · ЗАВЕРШЕНА</div>' +
     '<div class="score"><b>' + score + '</b><span>' + grade + ' · все ' + WAVES.length + ' волн позади</span></div>' +
-    '<div class="stars">' + [1, 2, 3].map(n =>
-      '<span class="st' + (n <= Math.round((starSum() / Math.max(1, starMax())) * 3) ? " on" : "") + '">★</span>').join("") +
-      '<span class="st-note">звёзды смены: ' + starSum() + ' из ' + starMax() + '</span></div>' +
     '<div class="res-row"><span>Конфиденциальность</span><span>' + state.cia.c + ' / 100</span></div>' +
     '<div class="res-row"><span>Целостность</span><span>' + state.cia.i + ' / 100</span></div>' +
     '<div class="res-row"><span>Доступность</span><span>' + state.cia.a + ' / 100</span></div>' +
@@ -3582,7 +2908,6 @@ function showVictory(){
       'И не только в сети: прошивка, загрузчик и дверь серверной — тоже периметр.</div>' +
     kiraVictoryNote() +
     '<div class="modal-actions">' +
-      '<button class="btn ghost" data-act="share-card">Карточка результата</button>' +
       '<button class="btn ghost" data-act="ops">Другая операция</button>' +
       '<button class="btn primary" data-act="restart">Сыграть заново</button>' +
     '</div>',
@@ -3603,14 +2928,10 @@ function helpModal(first){
       '<div class="step"><div class="step-n">2</div><div class="step-t"><b>Выберите узел и откройте средство защиты.</b> Нажмите на карточку — увидите, что это и против чего работает. Устанавливать не обязательно.</div></div>' +
       '<div class="step"><div class="step-n">3</div><div class="step-t"><b>Начните волну.</b> Атака идёт по цепочке узлов; на каждом узле защита снимает прочность. Если прочность кончилась — атака остановлена.</div></div>' +
       '<div class="step"><div class="step-n">4</div><div class="step-t"><b>Прорыв бьёт по К/Ц/Д.</b> Довели любую шкалу до нуля — смена провалена. Переживите все волны операции.</div></div>' +
-      '<div class="step"><div class="step-n">5</div><div class="step-t"><b>Каждая пятая волна — босс.</b> Прочность выше, на половине здоровья атака уходит во вторую фазу, зато премия двойная.</div></div>' +
-      '<div class="step"><div class="step-n">6</div><div class="step-t"><b>Реагируйте на ходу.</b> Во время атаки внизу карты появляется док: перехват (Q), изоляция (W) и резерв (E) — по одному разу за волну.</div></div>' +
     '</div>' +
-    '<p class="none">Кнопка <b>АУДИТ</b> (A) подсвечивает узлы на маршруте следующей волны, где нет ни одного средства. ' +
-      'После каждой волны вы получаете звёзды: чистая волна без советов даёт максимум.</p>' +
     '<p class="none">Между волнами можно отремонтировать К/Ц/Д: +15 за ' + diff().repairCost + ' ₽. ' +
-      'Сложность, звук, эмбиент, голос Киры, скорость анимаций и подсказки — в настройках (⚙).</p>' +
-    '<p class="none">Горячие клавиши: Enter — волна, R — ремонт, T — советы, Ctrl+Z — отмена, A — аудит, Q/W/E — реактивные действия, H — правила, S — настройки, O — операции, C — справочник, I — SOC-панель, 1–5 — контуры.</p>' +
+      'Сложность, звук, скорость анимаций и подсказки — в настройках (⚙).</p>' +
+    '<p class="none">Горячие клавиши: Enter — волна, R — ремонт, T — советы, Ctrl+Z — отмена, H — правила, S — настройки, O — операции, C — справочник, I — SOC-панель, 1–5 — контуры.</p>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="tutorial">Обучение</button>' +
       '<button class="btn ghost" data-act="profile">Профиль</button>' +
@@ -3642,12 +2963,6 @@ function settingsModal(){
     '<div class="set-row"><div><div class="set-label">Звук</div>' +
       '<div class="set-desc">Короткие сигналы установки, попаданий и прорывов.</div></div>' +
       '<div class="set-ctl">' + sw("sound") + '</div></div>' +
-    '<div class="set-row"><div><div class="set-label">Эмбиент</div>' +
-      '<div class="set-desc">Тихий фоновый гул пульта, усиливается во время атаки.</div></div>' +
-      '<div class="set-ctl">' + sw("music") + '</div></div>' +
-    '<div class="set-row"><div><div class="set-label">Голос Киры</div>' +
-      '<div class="set-desc">Синтез речи для ключевых событий. Экспериментально.</div></div>' +
-      '<div class="set-ctl">' + sw("voice") + '</div></div>' +
     '<div class="set-row"><div><div class="set-label">Скорость анимаций</div>' +
       '<div class="set-desc">Как быстро идёт атака по узлам.</div></div>' +
       '<div class="set-ctl">' + seg("anim", [["0.7","Медленно"],["1","Норма"],["1.6","Быстро"]]) + '</div></div>' +
@@ -3685,11 +3000,9 @@ function operationsModal(){
       Math.round(Math.abs(1 - op.dmgMul) * 100) + "% урон");
     if(op.rewardBonus) bonus.push((op.rewardBonus > 0 ? "+" : "") + op.rewardBonus + " ₽/волна");
     const best = stats.opBest[op.id];
-    const opStars = stats.opStars[op.id] || 0;
-    const bestLine = (best && (best.score || best.wave)) || opStars
+    const bestLine = best && (best.score || best.wave)
       ? '<div class="op-best">Рекорд: ' + (best.wave || 0) + ' волн' +
-        (best.score ? " · " + best.score + " очков" : "") +
-        (opStars ? " · ★ " + opStars : "") + '</div>'
+        (best.score ? " · " + best.score + " очков" : "") + '</div>'
       : "";
     return '<button class="op' + cur + (op.endless ? " op-endless" : "") + '" data-op="' + op.id + '" style="--oc:' + op.accent + '">' +
       '<div class="op-top"><span class="op-name">' + esc(op.name) + '</span>' +
@@ -3963,17 +3276,6 @@ function resetGame(opId){
   state.hintsSeen = [];
   state.hintsDone = [];
   state.activeHint = null;
-  state.stars = [];
-  state.buildHints = 0;
-  state.waveDebuff = 0;
-  state.liveCut = 0;
-  state.cards = null;
-  state.audit = false;
-  const ab = document.getElementById("auditBtn");
-  if(ab) ab.classList.remove("on");
-  const mw = document.querySelector(".mapwrap");
-  if(mw) mw.classList.remove("boss-air");
-  renderDock();
   pendingOp = null;
   ensureEndlessWaves(12);
   closeModal();
@@ -4884,7 +4186,6 @@ function kiraQuickHint(){
   const box = document.getElementById("kiraTask");
   if(box) box.scrollIntoView({ block:"center", behavior:"smooth" });
   toast("Совет #" + (state.hintsUsed || 0) + " выдан. " + kiraSnark(state.hintsUsed), "ok");
-  speak("Совет номер " + (state.hintsUsed || 0) + " выдан.");
 }
 
 function kiraModal(){
@@ -5278,8 +4579,6 @@ document.addEventListener("click", (e) => {
     saveSettings();
     applyBodySettings();
     if(k === "autosave" && settings.autosave) saveGame();
-    if(k === "music" || k === "sound") Music.setPhase(state.phase === "resolve" ? "resolve" : "build");
-    if(k === "voice" && !settings.voice && "speechSynthesis" in window) speechSynthesis.cancel();
     renderAll();
     settingsModal();
     if(k === "sound" && settings.sound) SFX.select();
@@ -5344,9 +4643,6 @@ document.addEventListener("click", (e) => {
   const toolEl = e.target.closest("[data-tool]");
   if(toolEl){ openTool(toolEl.dataset.tool); return; }
 
-  const cardEl = e.target.closest("[data-card]");
-  if(cardEl){ playCard(cardEl.dataset.card); return; }
-
   const nodeEl = e.target.closest("[data-node]");
   if(nodeEl){ selectNode(nodeEl.dataset.node); return; }
 
@@ -5355,9 +4651,6 @@ document.addEventListener("click", (e) => {
   const act = el.dataset.act;
 
   if(act === "start-wave") startWave();
-  else if(act === "audit") toggleAudit();
-  else if(act === "share-card") shareCard();
-  else if(act === "copy-seed") copySeed();
   else if(act === "repair") repair();
   else if(act === "help") helpModal(false);
   else if(act === "help-start") helpModal(true);
@@ -5428,10 +4721,6 @@ document.addEventListener("keydown", (e) => {
   else if(k === "o" || k === "щ"){ e.preventDefault(); operationsModal(); }
   else if(k === "c" || k === "с"){ e.preventDefault(); codexModal(); }
   else if(k === "i" || k === "ш"){ e.preventDefault(); socModal(); }
-  else if(k === "a" || k === "ф"){ e.preventDefault(); toggleAudit(); }
-  else if(k === "q" || k === "й"){ e.preventDefault(); playCard("cut"); }
-  else if(k === "w" || k === "ц"){ e.preventDefault(); playCard("iso"); }
-  else if(k === "e" || k === "у"){ e.preventDefault(); playCard("evac"); }
   else if(/^[1-5]$/.test(k)){
     e.preventDefault();
     const v = VIEWS[Number(k) - 1];
@@ -5446,9 +4735,6 @@ document.addEventListener("keydown", (e) => {
 
 applyBodySettings();
 renderAll();
-FX.init();
-FX.resize();
-startTicker();
 bootGame();
 </script>
 </body>
