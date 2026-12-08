@@ -25,7 +25,7 @@
     color:var(--text);overflow:hidden;
     font:14px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;
   }
-  button{font:inherit;color:inherit;cursor:pointer}
+  button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   ::-webkit-scrollbar{width:8px;height:8px}
   ::-webkit-scrollbar-thumb{background:#223143;border-radius:4px}
   ::-webkit-scrollbar-track{background:transparent}
@@ -44,12 +44,12 @@
   .money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
   .money .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
   .money b{font-family:var(--mono);font-size:16px;color:var(--accent);font-weight:500}
-  .cia{display:flex;gap:12px}
-  .cia-item{display:flex;align-items:center;gap:5px}
-  .cia-l{font-size:10px;color:var(--muted);width:9px}
-  .cia-bar{width:72px;height:6px;background:#16202c;border-radius:3px;overflow:hidden}
-  .cia-bar i{display:block;height:100%;background:var(--ok);transition:width .4s ease, background .4s}
-  .cia-v{font-family:var(--mono);font-size:11px;width:26px;text-align:right;color:#b9c7d8}
+  .cia{display:flex;gap:10px;align-items:center}
+  .cia-item{display:flex;flex-direction:column;align-items:center;gap:2px;width:20px}
+  .cia-l{font-size:9px;line-height:1;color:var(--muted)}
+  .cia-bar{width:6px;height:24px;background:#16202c;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end}
+  .cia-bar i{display:block;width:100%;height:0;background:var(--ok);transition:height .4s ease, background .4s}
+  .cia-v{font-family:var(--mono);font-size:9px;line-height:1;color:#b9c7d8}
   .hud-right{display:flex;gap:7px}
   .btn{
     background:#17253a;border:1px solid #2a4060;border-radius:6px;
@@ -144,7 +144,19 @@
       linear-gradient(90deg, rgba(22,38,56,.55) 1px, transparent 1px);
     background-size:42px 42px;
   }
-  #map{width:100%;height:100%;display:block}
+  #map{width:100%;height:100%;display:block;cursor:grab}
+  .mapwrap.panning #map{cursor:grabbing}
+  .mapwrap.zoomed #map{touch-action:none}
+  .map-zoom{
+    position:absolute;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column;gap:4px;
+  }
+  .map-zoom button{
+    width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:15px;line-height:1;color:#9fdcb8;
+    background:rgba(9,16,24,.82);border:1px solid #24405a;border-radius:6px;transition:.15s;
+  }
+  .map-zoom button:hover:not(:disabled){background:#16283c;border-color:#3d6a8f;color:#d7ffe9}
+  .map-zoom button:disabled{opacity:.35;cursor:default}
   .map-legend{
     position:absolute;top:10px;left:12px;z-index:2;pointer-events:none;
     font-size:10px;color:#7d8ea3;letter-spacing:.02em;
@@ -532,9 +544,23 @@
     .hud{gap:12px}
     .hud-mid{gap:16px}
   }
+  @media (max-width:1190px){
+    .hud{gap:12px;padding:0 10px}
+    .hud-mid{gap:12px}
+    .hud-right{gap:5px}
+    .hud-right .btn{padding:7px 9px}
+    .hud-right .kira-label,
+    .hud-right .pc-meta{display:none}
+  }
+  @media (max-width:980px){
+    .hud{flex-wrap:wrap;height:auto;padding:8px 12px;gap:10px}
+    .hud-mid{margin-left:auto}
+    .hud-right{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap}
+    .hud-right #startBtn{margin-left:auto}
+  }
   @media (max-width:1100px){
     .grid{grid-template-columns:260px minmax(0,1fr)}
-    .cia-bar{width:56px}
+    .cia{gap:8px}
     .wave-progress{display:none}
   }
   @media (max-width:860px){
@@ -1249,8 +1275,8 @@
     body{overflow:auto}
     .hud{position:sticky;top:0;z-index:20;flex-wrap:wrap;height:auto;padding:8px 10px;gap:8px;
       background:#0c141d}
-    .brand{flex:1 1 100%}
-    .hud-mid{flex:1 1 100%;margin-left:0;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .brand{flex:1 1 auto}
+    .hud-mid{flex:1 1 auto;margin-left:auto;justify-content:flex-end;gap:10px;flex-wrap:wrap}
     .hud-right{flex:1 1 100%;flex-wrap:wrap;gap:6px}
     .hud-right .btn{min-height:38px}
     .hud-right #startBtn{flex:1 1 100%;order:10;margin-top:2px}
@@ -1258,6 +1284,8 @@
     .stage{order:1;gap:6px}
     .col{order:2;gap:6px}
     .mapwrap{height:48vh;min-height:320px}
+    .map-zoom{right:8px;bottom:52px}
+    .map-zoom button{width:34px;height:34px}
     .arsenal{max-height:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
     .intel{max-height:none}
     .panel{padding:9px}
@@ -1266,17 +1294,20 @@
   }
   @media (max-width:640px){
     .bs{display:none}
-    .hud{padding:7px 9px;gap:6px}
-    .hud-right{gap:5px}
+    .hud{padding:7px 9px;padding-left:max(9px, env(safe-area-inset-left));
+      padding-right:max(9px, env(safe-area-inset-right));gap:6px}
+    .hud-right{gap:4px}
+    .hud-right .btn{padding:7px 8px;min-height:40px}
+    .hud-right .btn.icon{min-width:38px;padding:7px 0}
+    .hud-right .kira-btn{padding:7px 8px}
+    .hud-right .profile-chip{padding:7px 8px}
     .btn{padding:9px 10px;font-size:12px}
-    .btn.icon{min-width:40px;padding:9px 0}
-    .kira-btn{padding:8px 9px}
     .cia{gap:8px}
-    .cia-bar{width:44px}
+    .cia-bar{height:20px}
     .mapwrap{height:46vh;min-height:300px}
     .map-legend{display:none}
     .vt.audit{top:38px;right:8px}
-    .view-toggle{top:auto;bottom:8px;left:8px;right:8px;overflow-x:auto;overflow-y:hidden;
+    .view-toggle{top:auto;bottom:8px;left:8px;right:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
       justify-content:flex-start;padding-bottom:2px}
     .atk-hud{top:auto;left:8px;right:8px;bottom:100px;transform:none;max-width:none;
       justify-content:flex-start;pointer-events:none}
@@ -1291,9 +1322,15 @@
     .hq-offers,.hq-docs,.pz-grid{grid-template-columns:1fr}
     .mode-row .btn{flex:1 1 100%}
   }
+  @media (max-width:380px){
+    .hud-right{gap:3px}
+    .hud-right .btn.icon{min-width:35px}
+    .hud-right .kira-btn{padding:6px 7px}
+  }
   @media (max-width:420px){
     .bt{font-size:10px;letter-spacing:.12em}
     .logo{font-size:16px}
+    .ver-badge{display:none}
     .mapwrap{height:44vh;min-height:280px}
     .pc-ava{width:20px;height:20px}
   }
@@ -1309,7 +1346,7 @@
     <span class="logo">◈</span>
     <div>
       <div class="bt">ПЕРИМЕТР <span class="diff-badge" id="diffBadge">Обычная</span><button class="ver-badge" data-act="whatsnew" title="Что нового в версии 3.5">3.5</button></div>
-      <div class="bs"><span id="opName">Кампания</span> · волна <span id="waveNum">1</span><span id="waveOf"> из <span id="waveTotal">30</span></span> · советов: <b id="hintTotal">0</b></div>
+      <div class="bs"><span id="opName">Кампания</span> · волна <span id="waveNum">1</span><span id="waveOf"> из <span id="waveTotal">30</span></span></div>
       <div class="wave-progress" id="waveProgress" aria-hidden="true"></div>
     </div>
   </div>
@@ -1319,10 +1356,7 @@
     <button class="btn ghost" id="repairBtn" data-act="repair" title="Восстановить К/Ц/Д на 15 пунктов">Ремонт 30 ₽</button>
   </div>
   <div class="hud-right">
-    <button class="btn ghost kira-btn hint-toggle" id="hintsBtn" data-act="hint-next" title="Получить совет · использовано: 0">
-      <span class="kira-star" id="hintsIcon">✦</span><span class="hint-label">СОВЕТ</span><span class="kira-count" id="hintsCount">0</span>
-    </button>
-    <button class="btn ghost kira-btn" id="kiraBtn" data-act="kira" title="Кира: совет и счётчик использованных">
+    <button class="btn ghost kira-btn" id="kiraBtn" data-act="kira" title="Кира: разбор волны, советы и журнал смены">
       <span class="kira-star">✦</span><span class="kira-label">КИРА</span><span class="kira-count" id="kiraCount">0</span>
     </button>
     <button class="btn ghost profile-chip" id="profileChip" data-act="profile" title="Личное дело стажёра">
@@ -1361,6 +1395,11 @@
       <div class="atk-hud" id="atkHud" hidden></div>
       <svg id="map" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
       <canvas id="fx"></canvas>
+      <div class="map-zoom" id="mapZoom" role="group" aria-label="Масштаб карты">
+        <button data-act="zoom-in" title="Приблизить карту">+</button>
+        <button data-act="zoom-out" title="Отдалить карту">−</button>
+        <button data-act="zoom-reset" title="Сбросить масштаб">⟲</button>
+      </div>
       <div class="dock" id="dock" hidden></div>
     </div>
     <div class="ticker"><span class="tk-dot">●</span><span id="tickerText">…</span></div>
@@ -2097,7 +2136,7 @@ const DIFFICULTY = {
             desc:"Меньше бюджета, сильнее атаки, дороже ремонт." },
 };
 
-const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false, music:true, voice:false, follow:true };
+const DEFAULT_SETTINGS = { sound:true, anim:1, hints:true, difficulty:"normal", autosave:true, effects:true, crt:false, music:true, voice:false, follow:true, lastOp:"campaign", tutorial:true, route:"always" };
 
 /* ============================ ДОСТИЖЕНИЯ ============================ */
 
@@ -2277,6 +2316,7 @@ const SFX = {
 
 const FX = (() => {
   let cv = null, ctx = null, W = 1, H = 1, sx = 1, sy = 1;
+  let vbX = 0, vbY = 0, vbW = 1000, vbH = 640;
   let ambient = [], sparks = [], rings = [], raf = 0, last = 0, spawnAcc = 0;
   const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -2292,6 +2332,15 @@ const FX = (() => {
     sx = W / 1000;
     sy = H / 640;
   }
+
+  /* Та же проекция, что у SVG (preserveAspectRatio="xMidYMid meet"), с учётом зума/панорамы. */
+  function scaleInfo(){
+    const s = Math.min(W / vbW, H / vbH);
+    return { s, ox: (W - vbW * s) / 2, oy: (H - vbH * s) / 2 };
+  }
+  function mapX(x){ const k = scaleInfo(); return k.ox + (x - vbX) * k.s; }
+  function mapY(y){ const k = scaleInfo(); return k.oy + (y - vbY) * k.s; }
+  function setViewBox(x, y, w, h){ vbX = x; vbY = y; vbW = w; vbH = h; }
 
   function active(){ return !!settings.effects && !document.hidden && !!ctx; }
 
@@ -2355,7 +2404,7 @@ const FX = (() => {
       ctx.globalAlpha = (p.hot ? .85 : .55) * Math.sin(Math.PI * (1 - k));
       ctx.fillStyle = p.hot ? "#ff5f5f" : "#4a86b8";
       ctx.beginPath();
-      ctx.arc(p.x * sx, p.y * sy, p.hot ? 2.3 : 1.8, 0, 6.2832);
+      ctx.arc(mapX(p.x), mapY(p.y), p.hot ? 2.3 : 1.8, 0, 6.2832);
       ctx.fill();
       return true;
     });
@@ -2393,7 +2442,7 @@ const FX = (() => {
 
   function nodePos(id){
     const p = (POS[state.view] || {})[id];
-    return p ? [p[0] * sx, p[1] * sy] : null;
+    return p ? [mapX(p[0]), mapY(p[1])] : null;
   }
 
   function spark(id, color){
@@ -2428,7 +2477,7 @@ const FX = (() => {
     raf = requestAnimationFrame(tick);
   }
 
-  return { init, resize, spark, burst, nodePos, live: () => active() };
+  return { init, resize, spark, burst, nodePos, setViewBox, live: () => active() };
 })();
 
 /* ============================ ЭМБИЕНТ · АДАПТИВНЫЙ ГУЛ ============================ */
@@ -2587,6 +2636,8 @@ const ACTORS = {
 function currentActor(){ return ACTORS[state.operation] || "НЕИЗВЕСТНЫЙ"; }
 
 function aptDetected(){
+  if(settings.route === "always") return true;
+  if(settings.route === "never") return false;
   const need = ["ids", "honeypot", "threatintel", "siem"];
   return Object.values(state.placed).some(arr => (arr || []).some(t => need.includes(t)));
 }
@@ -2764,6 +2815,8 @@ function applyEventChoice(which){
 /* ============================ ТУМАН ВОЙНЫ · 3.2 ============================ */
 
 function intelKnown(){
+  if(settings.route === "never") return false;
+  if(settings.route === "always") return true;
   const waveNum = state.wave + 1;
   return waveNum <= 2 || hasDoctrine("analyst") ||
     !!(state.intel && state.intel.wave === state.wave && state.intel.route);
@@ -2771,6 +2824,10 @@ function intelKnown(){
 
 function buyIntel(){
   if(state.phase !== "build"){ toast("Разведка — до старта волны."); return; }
+  if(settings.route !== "intel"){
+    toast(settings.route === "always" ? "Маршруты и так видны: режим «Всегда» в настройках." : "Маршруты скрыты настройкой.", "ok");
+    return;
+  }
   if((state.wave + 1) <= 2){ toast("Маршруты первых волн видны бесплатно."); return; }
   if(state.intel && state.intel.wave === state.wave && state.intel.route){ toast("Маршруты уже разведаны."); return; }
   if(state.budget < 8){ toast("Не хватает бюджета: нужно 8 ₽.", "bad"); return; }
@@ -3612,26 +3669,10 @@ function renderHud(){
     kc.hidden = false;
     kc.title = "Использовано советов: " + (state.hintsUsed || 0);
   }
-  const ht = document.getElementById("hintTotal");
-  if(ht) ht.textContent = state.hintsUsed || 0;
   const kb = document.getElementById("kiraBtn");
   if(kb){
-    kb.title = "Кира: совет по текущей волне · использовано: " + (state.hintsUsed || 0) +
+    kb.title = "Кира: разбор волны и консоль · использовано советов: " + (state.hintsUsed || 0) +
       (state.activeHint ? " · есть активная задача" : "") + " · советы " + (settings.hints ? "включены" : "скрыты");
-  }
-  const hb = document.getElementById("hintsBtn");
-  if(hb){
-    const hi = document.getElementById("hintsIcon");
-    if(hi) hi.textContent = settings.hints ? "✦" : "✧";
-    hb.classList.toggle("on", !!state.activeHint);
-    hb.classList.toggle("ready", !state.activeHint && state.phase === "build");
-    hb.title = "Получить совет · использовано: " + (state.hintsUsed || 0) +
-      (state.activeHint ? " · активный совет #" + (state.hintsUsed || 0) : " · нажми, чтобы получить совет");
-  }
-  const hc = document.getElementById("hintsCount");
-  if(hc){
-    hc.textContent = state.hintsUsed || 0;
-    hc.title = "Советов использовано: " + (state.hintsUsed || 0);
   }
 
   const ub = document.querySelector('[data-act="undo"]');
@@ -3643,7 +3684,7 @@ function renderHud(){
     const col = v > 60 ? "var(--ok)" : v > 30 ? "var(--accent)" : "var(--bad)";
     return '<div class="cia-item" title="' + PROP_FULL[k] + ': ' + v + ' из 100">' +
       '<span class="cia-l">' + l + '</span>' +
-      '<div class="cia-bar"><i style="width:' + v + '%;background:' + col + '"></i></div>' +
+      '<div class="cia-bar"><i style="height:' + v + '%;background:' + col + '"></i></div>' +
       '<span class="cia-v">' + v + '</span></div>';
   }).join("");
 
@@ -3692,7 +3733,7 @@ function renderIntel(){
       (implantDefused(state.implant.node) ? " · обезврежена" : " · снять: ПОСТ / ПЛМ / FWCTL на узле") + '</div>'
     : "";
   const known = intelKnown();
-  const fogHtml = (state.wave + 1) > 2
+  const fogHtml = settings.route === "intel" && (state.wave + 1) > 2
     ? (known
         ? '<span class="intel-ok">◈ маршруты разведаны</span>'
         : '<button class="btn ghost intel-buy" data-act="buy-intel" title="Раскрыть маршруты всех атак волны · или спроси Киру">разведка маршрутов · 8 ₽</button>')
@@ -3868,6 +3909,90 @@ function renderMap(){
   svg.innerHTML = edges + nodes + lane + '<g id="tokens"></g>';
 }
 
+/* ============================ ЗУМ И ПАНОРАМА КАРТЫ ============================ */
+
+const mapView = { z:1, cx:500, cy:320 };
+
+function applyMapView(){
+  const svg = document.getElementById("map");
+  if(!svg) return;
+  const w = 1000 / mapView.z, h = 640 / mapView.z;
+  mapView.cx = Math.max(w/2, Math.min(1000 - w/2, mapView.cx));
+  mapView.cy = Math.max(h/2, Math.min(640 - h/2, mapView.cy));
+  const x = mapView.cx - w/2, y = mapView.cy - h/2;
+  svg.setAttribute("viewBox", x + " " + y + " " + w + " " + h);
+  FX.setViewBox(x, y, w, h);
+  const zi = document.querySelector('[data-act="zoom-in"]');
+  const zo = document.querySelector('[data-act="zoom-out"]');
+  if(zi) zi.disabled = mapView.z >= 2.5;
+  if(zo) zo.disabled = mapView.z <= 1;
+  const wrap = document.querySelector(".mapwrap");
+  if(wrap) wrap.classList.toggle("zoomed", mapView.z > 1.01);
+}
+
+function mapZoom(factor){
+  mapView.z = Math.max(1, Math.min(2.5, mapView.z * factor));
+  if(mapView.z === 1){ mapView.cx = 500; mapView.cy = 320; }
+  applyMapView();
+}
+
+function mapReset(){
+  mapView.z = 1; mapView.cx = 500; mapView.cy = 320;
+  applyMapView();
+}
+
+(function initMapPan(){
+  const wrap = document.querySelector(".mapwrap");
+  if(!wrap) return;
+  let drag = null, suppressClick = false;
+
+  wrap.addEventListener("pointerdown", (e) => {
+    suppressClick = false;
+    const touchPan = e.pointerType === "touch" && mapView.z > 1.01;
+    if(e.pointerType !== "mouse" && !touchPan) return;
+    if(e.pointerType === "mouse" && e.button !== 0) return;
+    if(e.target.closest(".view-toggle,.map-zoom,.vt.audit,.dock,.atk-hud")) return;
+    drag = { x:e.clientX, y:e.clientY, cx:mapView.cx, cy:mapView.cy, moved:false, pid:e.pointerId };
+    wrap.classList.add("panning");
+  });
+
+  wrap.addEventListener("pointermove", (e) => {
+    if(!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if(!drag.moved){
+      drag.moved = true;
+      try{ wrap.setPointerCapture(drag.pid); }catch(err){}
+    }
+    const r = wrap.getBoundingClientRect();
+    const s = Math.min(r.width / (1000 / mapView.z), r.height / (640 / mapView.z));
+    mapView.cx = drag.cx - dx / s;
+    mapView.cy = drag.cy - dy / s;
+    applyMapView();
+  });
+
+  function end(e){
+    if(!drag) return;
+    if(drag.moved){
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 350);
+    }
+    drag = null;
+    wrap.classList.remove("panning");
+    try{ wrap.releasePointerCapture(e.pointerId); }catch(err){}
+  }
+  wrap.addEventListener("pointerup", end);
+  wrap.addEventListener("pointercancel", end);
+  wrap.addEventListener("click", (e) => {
+    if(!suppressClick) return;
+    suppressClick = false;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+
+  applyMapView();
+})();
+
 function nodeKind(n){
   if(n.type === "hw") return "аппаратный узел";
   if(n.type === "ai") return "сервис";
@@ -3929,13 +4054,13 @@ function renderInspector(){
       '<button class="qbtn rec" data-quick="' + adv.tool + '"' + (afford ? "" : " disabled") +
         ' title="' + esc(t.name + " — совет по текущей волне") + '">' +
         esc(t.name) + ' <span class="qc">' + t.cost + ' ₽</span></button>' +
-      ' <button class="linkbtn" data-act="hint-next" title="Сменить совет">другой</button></div>';
+      ' <button class="linkbtn" data-act="kira" title="Сменить совет в консоли Киры">другой</button></div>';
   } else if(adv){
     quick = '<span class="hint" style="margin-left:auto">Совет — на узле «' + esc(NODES[adv.node].name) + '» · ' +
       '<button class="linkbtn" data-hint-focus="' + adv.node + '">перейти</button></span>';
   } else {
     quick = '<span class="hint" style="margin-left:auto">Совет не запрошен · ' +
-      '<button class="linkbtn" data-act="hint-next">получить совет</button></span>';
+      '<button class="linkbtn" data-act="kira">спросить Киру</button></span>';
   }
 
   box.innerHTML = '<b class="ins-name">' + esc(n.name) + '</b>' +
@@ -4419,8 +4544,8 @@ async function startWave(){
     state.hintsDone = Array.isArray(state.hintsDone) ? state.hintsDone : [];
     if(!state.hintsDone.includes(old.key)) state.hintsDone.push(old.key);
     state.activeHint = null;
-    log("warn", "Совет снят: началась волна. Новый совет — по кнопке «✦ СОВЕТ».");
-    toast("Активный совет снят до следующей волны. Новый — по кнопке «✦ СОВЕТ».");
+    log("warn", "Совет снят: началась волна. Новый совет — в консоли «КИРА».");
+    toast("Активный совет снят до следующей волны. Новый — у Киры.");
   }
   Tutorial.notify("wave-start");
   const waveNum = state.wave + 1;
@@ -4782,7 +4907,7 @@ function helpModal(first){
     '<p>Компания «Стабильность-С», 45 человек. Атаки идут волнами по шести контурам: сеть, улица, офис, аппаратный уровень, данные и облако. ' +
       'Перед каждой волной вы видите разведку и расставляете защиту.</p>' +
     '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>КИРА · НАСТАВНИК</b>' +
-      '<p>Я на связи в шапке. Кнопка <b>«КИРА»</b> даёт одну конкретную задачу по текущей волне, а разбор после каждой волны — короткий урок. Выполнил задачу — карточка исчезает сама, и можно брать следующий совет. Счётчик использованных советов всегда в шапке.</p></div></div>' +
+      '<p>Я на связи в шапке. Кнопка <b>«КИРА»</b> открывает консоль: бесплатный разбор текущей волны, журнал смены и кнопка <b>«Спросить совет»</b> — она выдаёт одну конкретную задачу. Выполнил задачу — карточка исчезает сама. Счётчик использованных советов — на кнопке «КИРА».</p></div></div>' +
     '<div class="steps">' +
       '<div class="step"><div class="step-n">1</div><div class="step-t"><b>Выберите контур.</b> Кнопки над схемой переключают «Сеть», «Улица», «Офис», «Аппаратура» и «Данные». В карточке атаки указано, через какие контуры идёт маршрут.</div></div>' +
       '<div class="step"><div class="step-n">2</div><div class="step-t"><b>Выберите узел и откройте средство защиты.</b> Нажмите на карточку — увидите, что это и против чего работает. Устанавливать не обязательно.</div></div>' +
@@ -4815,14 +4940,29 @@ function settingsModal(){
     '<button class="' + (String(settings[k]) === String(v) ? "on" : "") + '" data-set="' + k +
     '" data-val="' + v + '">' + l + '</button>').join("") + '</div>';
   const profileRow = p
-    ? '<div class="set-row"><div><div class="set-label">Стажёр: ' + esc(p.name) + '</div>' +
-      '<div class="set-desc">' + esc(rankFor(stats)) + ' · личное дело, достижения и смена пользователя.</div></div>' +
+    ? '<div class="set-row"><div><div class="set-label">Профиль: ' + esc(p.name) + '</div>' +
+      '<div class="set-desc">' + esc(rankFor(stats)) + ' · личное дело, достижения и сброс профиля.</div></div>' +
       '<div class="set-ctl"><button class="btn ghost" data-act="profile">Открыть</button></div></div>'
     : '';
+  const endlessNow = !!currentOp().endless;
+  const modeRow =
+    '<div class="set-row"><div><div class="set-label">Режим игры</div>' +
+      '<div class="set-desc">«Сюжет» — операции с финалом, «Бесконечный» — волны до первого провала. Смена режима начнёт новую смену.</div></div>' +
+      '<div class="set-ctl"><div class="seg">' +
+        '<button class="' + (endlessNow ? "" : "on") + '" data-act="set-mode-story">Сюжет</button>' +
+        '<button class="' + (endlessNow ? "on" : "") + '" data-act="set-mode-endless">Бесконечный</button>' +
+      '</div></div></div>' +
+    '<div class="set-row"><div><div class="set-label">Операции и режимы</div>' +
+      '<div class="set-desc">Сюжетные операции, ежедневный вызов, пазлы, режим атакующего и штаб холдинга.</div></div>' +
+      '<div class="set-ctl"><button class="btn ghost" data-act="ops">Выбрать</button></div></div>';
 
   openModal(
     '<div class="kicker">НАСТРОЙКИ</div>' +
     '<h2>Параметры смены</h2>' +
+    modeRow +
+    '<div class="set-row"><div><div class="set-label">Обучение при старте</div>' +
+      '<div class="set-desc">Кира проводит по первому часу новой смены: разведка, средство защиты, первая волна. Можно выключить.</div></div>' +
+      '<div class="set-ctl">' + sw("tutorial") + '</div></div>' +
     profileRow +
     '<div class="set-row"><div><div class="set-label">Звук</div>' +
       '<div class="set-desc">Короткие сигналы установки, попаданий и прорывов.</div></div>' +
@@ -4839,6 +4979,9 @@ function settingsModal(){
     '<div class="set-row"><div><div class="set-label">Советы и подсказки</div>' +
       '<div class="set-desc">Совет Киры, прогноз обороны и отметка рекомендованного средства — только пока совет активен. Клавиша T.</div></div>' +
       '<div class="set-ctl">' + sw("hints") + '</div></div>' +
+    '<div class="set-row"><div><div class="set-label">Маршруты атак</div>' +
+      '<div class="set-desc">«Всегда» — маршрут виден сразу. «По разведке» — туман войны с 3-й волны (8 ₽ или совет). «Скрыты» — только тип атаки.</div></div>' +
+      '<div class="set-ctl">' + seg("route", [["always","Всегда"],["intel","Разведка"],["never","Скрыты"]]) + '</div></div>' +
     '<div class="set-row"><div><div class="set-label">Камера следует за атакой</div>' +
       '<div class="set-desc">Если атака уходит в другой контур, карта сама переключается за ней. Выключи — останешься в своём контуре, атака продолжится незаметно.</div></div>' +
       '<div class="set-ctl">' + sw("follow") + '</div></div>' +
@@ -4870,6 +5013,7 @@ function whatsNewModal(){
     '<div class="kicker">ПЕРИМЕТР · ВЕРСИЯ 3.5</div>' +
     '<h2>«Живой контур»</h2>' +
     '<p class="none">Если видишь кнопку <b>АУДИТ</b> над картой и бегущую строку под ней — версия 3.5 активна.</p>' +
+    '<div class="res-row"><span>Зум и панорама</span><span class="ok">+/− · сброс · мышь и палец</span></div>' +
     '<div class="res-row"><span>Живая карта</span><span class="ok">частицы, щиты, кино-интро</span></div>' +
     '<div class="res-row"><span>Босс-волны</span><span class="ok">каждая 5-я · вторая фаза · ×2 премия</span></div>' +
     '<div class="res-row"><span>Реактивные карты</span><span class="ok">Q · W · E во время атаки</span></div>' +
@@ -4877,7 +5021,7 @@ function whatsNewModal(){
     '<div class="res-row"><span>Камера следует за атакой</span><span class="ok">автопереход между контурами</span></div>' +
     '<div class="res-row"><span>Характер атак</span><span class="ok">нагрузка · шифрование · доверие · закладки</span></div>' +
     '<div class="res-row"><span>Синергии</span><span class="ok">пары средств: +1 к урону</span></div>' +
-    '<div class="res-row"><span>Туман войны</span><span class="ok">разведка маршрутов · 8 ₽ или совет</span></div>' +
+    '<div class="res-row"><span>Маршруты атак</span><span class="ok">всегда видны · режим в настройках</span></div>' +
     '<div class="res-row"><span>События</span><span class="ok">выбор между волнами</span></div>' +
     '<div class="res-row"><span>Штаб холдинга</span><span class="ok">контракты · репутация · доктрины</span></div>' +
     '<div class="res-row"><span>Облако (3.4)</span><span class="ok">6-й контур · 4 атаки · 4 средства</span></div>' +
@@ -4984,7 +5128,7 @@ function modeModal(){
         '<span class="mc-foot">∞ волн · рекорд в личном деле</span>' +
       '</button>' +
     '</div>' +
-    '<div class="mode-note">Режим можно сменить в любой момент через «▦» или личное дело.</div>' +
+    '<div class="mode-note">Режим можно сменить в настройках (⚙) — это начнёт новую смену.</div>' +
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="profile">Личное дело</button>' +
       '<button class="btn ghost" data-act="help-start">Как играть</button>' +
@@ -5120,7 +5264,7 @@ function selectOperation(id){
       '<div class="kicker">СМЕНА ОПЕРАЦИИ</div>' +
       '<h2>Начать «' + esc(op.name) + '»?</h2>' +
       '<p>Текущий прогресс и расстановка защиты будут сброшены. ' +
-        'В операции ' + op.waves.length + ' волн.</p>' +
+        (op.endless ? 'Бесконечная смена: волны идут, пока жив периметр.' : 'В операции ' + op.waves.length + ' волн.') + '</p>' +
       '<div class="modal-actions">' +
         '<button class="btn ghost" data-act="ops">Отмена</button>' +
         '<button class="btn danger" data-act="confirm-op">Начать</button>' +
@@ -5175,6 +5319,10 @@ function resetGame(opId){
     applyOperation(target, seed);
   }
   const op = currentOp();
+  if(!op.holding && !op.daily && !op.puzzle){
+    settings.lastOp = op.id;
+    saveSettings();
+  }
   state.wave = 0;
   state.budget = diff().start + op.startBonus;
   state.cia = { c:100, i:100, a:100 };
@@ -5841,7 +5989,7 @@ function guestProfileModal(){
 function profileModal(){
   if(guestActive()){ guestProfileModal(); return; }
   const p = loadProfile();
-  if(!p){ startOnboarding(); return; }
+  if(!p){ toast("Профиль недоступен: хранилище браузера закрыто.", "bad"); return; }
   const joined = p.createdAt ? new Date(p.createdAt).toLocaleDateString("ru-RU", { day:"2-digit", month:"long", year:"numeric" }) : "—";
   const got = Object.keys(ACHIEVEMENTS).filter(id => stats.achievements[id]).length;
   const rank = rankFor(stats);
@@ -5855,7 +6003,9 @@ function profileModal(){
     '</div>' +
     '<div class="res-row"><span>Позывной</span><span>' + esc(p.name) + '</span></div>' +
     '<div class="res-row"><span>Ранг</span><span>' + esc(rank) + '</span></div>' +
-    '<div class="res-row"><span>Пароль терминала</span><span class="ok">установлен · хранится хэш</span></div>' +
+    (p.passHash
+      ? '<div class="res-row"><span>Пароль терминала</span><span class="ok">хранится хэш</span></div>'
+      : '<div class="res-row"><span>Вход</span><span class="ok">без авторизации</span></div>') +
     '<div class="res-row"><span>Текущий режим</span><span>' + esc(currentOp().name) + '</span></div>' +
     '<div class="res-row"><span>Побед</span><span>' + (stats.wins || 0) + '</span></div>' +
     '<div class="res-row"><span>Лучший счёт</span><span>' + (stats.bestScore || 0) + '</span></div>' +
@@ -5867,7 +6017,6 @@ function profileModal(){
     '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="kira">Связь с Кирой</button>' +
       '<button class="btn ghost" data-act="tutorial">Обучение</button>' +
-      '<button class="btn ghost" data-act="logout">Выйти</button>' +
       '<button class="btn danger" data-act="profile-reset">Сбросить профиль</button>' +
       '<button class="btn primary" data-act="close">Закрыть</button>' +
     '</div>', true
@@ -6111,41 +6260,47 @@ function kiraIssueTask(){
   return task;
 }
 
-function kiraQuickHint(){
-  if(state.phase === "resolve"){ toast("Идёт атака. Совет дам после волны.", "bad"); return; }
+function kiraAskHint(){
+  if(state.phase === "resolve"){ toast("Идёт атака. Совет — после волны.", "bad"); return; }
   if(state.activeHint && state.activeHint.wave !== state.wave) state.activeHint = null;
-  if(!settings.hints){ settings.hints = true; saveSettings(); }
-
-  if(state.activeHint){
-    renderAll();
-    const box = document.getElementById("kiraTask");
-    if(box) box.scrollIntoView({ block:"center", behavior:"smooth" });
-    toast("Совет #" + (state.hintsUsed || 0) + " уже активен. Выполни его — счётчик не тратится.");
-    return;
-  }
-
-  const t = kiraIssueTask();
-  if(!t){
-    renderAll();
-    toast("На эту волну советов больше нет. Начни следующую.", "bad");
-    return;
+  if(!state.activeHint){
+    const t = kiraIssueTask();
+    if(!t){ toast("На эту волну советов больше нет. Начни следующую.", "bad"); return; }
+    toast("Совет #" + (state.hintsUsed || 0) + " выдан. " + kiraSnark(state.hintsUsed), "ok");
+    speak("Совет номер " + (state.hintsUsed || 0) + " выдан.");
   }
   renderAll();
-  const box = document.getElementById("kiraTask");
-  if(box) box.scrollIntoView({ block:"center", behavior:"smooth" });
-  toast("Совет #" + (state.hintsUsed || 0) + " выдан. " + kiraSnark(state.hintsUsed), "ok");
-  speak("Совет номер " + (state.hintsUsed || 0) + " выдан.");
+  kiraModal();
+}
+
+function kiraAnalysisHtml(){
+  if(state.wave >= WAVES.length){
+    return '<div class="soc-sec"><h3>РАЗБОР · БЕСПЛАТНО</h3><p>Все волны операции позади.</p></div>';
+  }
+  const wave = WAVES[state.wave];
+  const rows = wave.atk.map(type => {
+    const a = ATTACKS[type];
+    const hp = Math.max(1, Math.round(a.hp * wave.hp) + (state.hpModNext || 0));
+    const def = a.path.reduce((s, id) => s + nodeDamage(id, type), 0);
+    const color = def >= hp ? "#3ddc84" : def > 0 ? "#f2b544" : "#ff7a6a";
+    const verdict = def >= hp ? "остановит" : def > 0 ? "не хватит " + (hp - def) : "нет защиты";
+    const best = countersFor(type).slice(0, 2).map(([id]) => TOOLS[id].code).join(" / ") || "—";
+    return '<div class="soc-row"><span>' + esc(a.code + " · " + a.name) +
+      '<br><span style="font-size:9px;color:#6f9f86">меры: ' + esc(best) + '</span></span>' +
+      '<span style="color:' + color + '">' + verdict + ' · ' + def + '/' + hp + '</span></div>';
+  }).join("");
+  const min = Math.min(state.cia.c, state.cia.i, state.cia.a);
+  const note = min < 50
+    ? "Худшая шкала " + min + "/100: ещё один прорыв может закончить смену."
+    : "Это разбор, а не приказ: задачу-действие можно запросить ниже.";
+  return '<div class="soc-sec"><h3>РАЗБОР · ВОЛНА ' + (state.wave + 1) + ' · БЕСПЛАТНО</h3>' + rows +
+    '<p>' + esc(note) + '</p></div>';
 }
 
 function kiraModal(){
-  if(state.phase === "resolve"){ toast("Идёт атака. Совет дам после волны.", "bad"); return; }
+  if(state.phase === "resolve"){ toast("Идёт атака. Разбор и совет — после волны.", "bad"); return; }
   state.hintsDone = Array.isArray(state.hintsDone) ? state.hintsDone : [];
   if(state.activeHint && state.activeHint.wave !== state.wave) state.activeHint = null;
-  let issued = false;
-
-  if(!state.activeHint && settings.hints){
-    issued = !!kiraIssueTask();
-  }
 
   const t = state.activeHint;
   const used = state.hintsUsed || 0;
@@ -6154,23 +6309,22 @@ function kiraModal(){
   const total = currentOp().endless ? "∞" : WAVES.length;
   const p = loadProfile();
   const caller = guestActive() ? "Гость" : (p && p.name ? p.name : "стажёр");
-  const snark = kiraSnark(Math.max(1, used));
 
-  const banner = issued
-    ? '<div class="hint-used"><b>ПОДСКАЗКА #' + used + ' ВЫДАНА · ВСЕГО: ' + used + '</b><span>' + esc(snark) + '</span></div>'
-    : !settings.hints
-      ? '<div class="hint-used out"><b>СОВЕТЫ СКРЫТЫ · ВСЕГО: ' + used + '</b><span>Включи советы кнопкой ниже — и получишь следующую задачу.</span></div>'
-      : t
-        ? '<div class="hint-used"><b>АКТИВНЫЙ СОВЕТ #' + used + ' · ВСЕГО: ' + used + '</b><span>Один совет — одно действие. Выполни его — карточка исчезнет сама.</span></div>'
-        : '<div class="hint-used out"><b>СОВЕТОВ БОЛЬШЕ НЕТ · ВСЕГО: ' + used + '</b><span>Новых задач на этот контекст нет. Начни следующую волну.</span></div>';
+  const banner = !settings.hints
+    ? '<div class="hint-used out"><b>СОВЕТЫ СКРЫТЫ · ВСЕГО: ' + used + '</b><span>Включи советы кнопкой ниже — и сможешь запросить задачу.</span></div>'
+    : t
+      ? '<div class="hint-used"><b>АКТИВНЫЙ СОВЕТ #' + used + ' · ВСЕГО: ' + used + '</b><span>Один совет — одно действие. Выполни его — карточка исчезнет сама.</span></div>'
+      : left === 0
+        ? '<div class="hint-used out"><b>СВОБОДНЫХ ЗАДАЧ НЕТ · ВСЕГО: ' + used + '</b><span>Разбор ниже бесплатный; новая задача появится на следующей волне.</span></div>'
+        : '<div class="hint-used out"><b>СОВЕТ НЕ ЗАПРОШЕН · ВСЕГО: ' + used + '</b><span>Разбор ниже бесплатный. Задачу-действие можно запросить кнопкой «Спросить совет».</span></div>';
 
   const taskBlock = t
     ? '<div class="kira-task-inline">' + kiraTaskHtml(t) + '</div>'
-    : '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>СТАТУС</b><p>' +
-        (!settings.hints
-          ? 'Советы скрыты. Включи их, чтобы Кира выдала задачу по текущей волне.'
-          : 'Свободных задач на текущую волну нет. Начни следующую волну — появятся новые.') +
-        '</p></div></div>';
+    : '';
+
+  const askBtn = (!t && settings.hints)
+    ? '<button class="btn primary" data-act="kira-hint" title="Выдать одну задачу-действие. Считается как подсказка и влияет на звёзды волны.">Спросить совет #' + (used + 1) + '</button>'
+    : '';
 
   openModal(
     '<div class="kicker">ЗАЩИЩЁННЫЙ КАНАЛ · KIRA // ANON</div>' +
@@ -6180,11 +6334,12 @@ function kiraModal(){
       '<div class="kc-line"><b>status:</b> online · night shift · channel encrypted</div>' +
       '<div class="kc-line"><b>operator:</b> ' + esc(caller) + '</div>' +
       '<div class="kc-line"><b>hints_used:</b> ' + used + ' (this shift)</div>' +
-      '<div class="kc-line"><b>hints_left:</b> ' + left + ' (this context)</div>' +
+      '<div class="kc-line"><b>tasks_ready:</b> ' + left + ' (this context)</div>' +
       '<div class="kc-line kc-prompt">&gt;_ жду запрос…<span class="kira-cursor">▌</span></div>' +
     '</div>' +
     banner +
     taskBlock +
+    kiraAnalysisHtml() +
     '<div class="kira-note"><span class="kn-ava">&gt;_</span><div class="kn-main"><b>ЛИРИКА</b><p>' + esc(kiraStoryLine()) + '</p></div></div>' +
     '<p class="none">Волна ' + wave + ' / ' + total + ' · бюджет ' + state.budget + ' ₽ · К/Ц/Д ' +
       state.cia.c + '/' + state.cia.i + '/' + state.cia.a +
@@ -6192,9 +6347,10 @@ function kiraModal(){
     '<div class="modal-actions">' +
       (t && t.kind === "install" ? '<button class="btn ghost" data-hint-focus="' + t.node + '">Перейти к узлу</button>' : '') +
       (t ? '<button class="btn ghost" data-act="hint-skip">Сменить совет</button>' : '') +
+      askBtn +
       '<button class="btn ghost" data-act="hints">' + (settings.hints ? "Скрыть советы" : "Показать советы") + '</button>' +
       '<button class="btn ghost" data-act="profile">Личное дело</button>' +
-      '<button class="btn primary" data-act="close">Закрыть</button>' +
+      '<button class="btn' + (askBtn ? " ghost" : " primary") + '" data-act="close">Закрыть</button>' +
     '</div>', true
   );
   renderHud();
@@ -6254,13 +6410,38 @@ function kiraVictoryNote(){
     '<p>Периметр выстоял. В журнале смены теперь твоё имя. Я горжусь, стажёр. Следующая смена — по желанию.</p></div></div>';
 }
 
-function bootGame(){
-  if(guestActive()){ setSession(true); afterLogin(GUEST_PROFILE); return; }
+/* Авторизация убрана: при запуске сразу открывается смена. */
+function ensureLocalProfile(){
   const p = loadProfile();
-  if(!p){ startOnboarding(); return; }
-  if(!p.passHash){ setSession(true); afterLogin(p); return; }
-  if(sessionActive()){ afterLogin(p); return; }
-  startLogin(p);
+  if(p) return p;
+  const np = { name:"Стажёр", novice:false, tutorialDone:true, createdAt:Date.now(), noAuth:true };
+  saveProfile(np);
+  return np;
+}
+
+function bootGame(){
+  closeIntro();
+  setGuest(false);
+  setSession(true);
+  ensureLocalProfile();
+  renderAll();
+  if(hasSave() && loadGame()){
+    renderAll();
+    toast("Смена продолжена: волна " + (state.wave + 1) + ".", "ok");
+    return;
+  }
+  const last = settings.lastOp;
+  const op = OPERATIONS[last] && !OPERATIONS[last].holding && !OPERATIONS[last].daily && !OPERATIONS[last].puzzle
+    ? last : "campaign";
+  resetGame(op);
+  maybeStartTutorial();
+}
+
+/* Обучение по умолчанию играет на старте новой смены; выключается в настройках. */
+function maybeStartTutorial(){
+  const op = currentOp();
+  if(!settings.tutorial || Tutorial.active || op.daily || op.puzzle || op.holding) return;
+  Tutorial.start();
 }
 
 /* ---------- Интерактивное обучение ---------- */
@@ -6284,10 +6465,8 @@ const Tutorial = {
       { title:"Первая волна", text:"Жми <b>«Начать волну»</b>. Я посмотрю, как ты держишь удар.", target:"#startBtn", waitFor:"wave-start" },
       { title:"Разбор", text:"Каждая волна заканчивается разбором. Читай урок: он про то, где именно атака прошла.", target:null, next:true },
       { title:"Ресурсы", text:"Бюджет, К/Ц/Д и ремонт — твои ресурсы. Чистая волна даёт бонус, ремонт стоит денег.", target:".hud-mid", next:true },
-      { title:"Готов", text:"Всё. Дальше — настоящая смена. Если что, жми <b>«КИРА»</b> в шапке: она даст одну задачу, а когда выполнишь — сама её снимет. Я на связи.", target:null, next:true, finish:true },
+      { title:"Готов", text:"Всё. Дальше — настоящая смена. Если что, жми <b>«КИРА»</b> в шапке: там разбор волны и кнопка «Спросить совет». Я на связи.", target:null, next:true, finish:true },
     ];
-    settings.hints = true;
-    saveSettings();
     renderAll();
     if(this.timer) clearInterval(this.timer);
     this.timer = setInterval(() => { if(this.active && !this.suspended) this.position(); }, 400);
@@ -6526,6 +6705,7 @@ document.addEventListener("click", (e) => {
     const k = tg.dataset.toggle;
     settings[k] = !settings[k];
     saveSettings();
+    if(k === "tutorial" && !settings.tutorial && Tutorial.active) Tutorial.end(true);
     applyBodySettings();
     if(k === "autosave" && settings.autosave) saveGame();
     if(k === "music" || k === "sound") Music.setPhase(state.phase === "resolve" ? "resolve" : "build");
@@ -6621,6 +6801,9 @@ document.addEventListener("click", (e) => {
 
   if(act === "start-wave") startWave();
   else if(act === "audit") toggleAudit();
+  else if(act === "zoom-in") mapZoom(1.25);
+  else if(act === "zoom-out") mapZoom(0.8);
+  else if(act === "zoom-reset") mapReset();
   else if(act === "share-card") shareCard();
   else if(act === "copy-seed") copySeed();
   else if(act === "buy-intel") buyIntel();
@@ -6633,13 +6816,23 @@ document.addEventListener("click", (e) => {
   else if(act === "help") helpModal(false);
   else if(act === "help-start") helpModal(true);
   else if(act === "modes") modeModal();
+  else if(act === "set-mode-story"){
+    closeModal();
+    if(currentOp().id === "campaign"){ toast("Сюжетный режим уже выбран.", "ok"); return; }
+    selectOperation("campaign");
+  }
+  else if(act === "set-mode-endless"){
+    closeModal();
+    if(currentOp().endless){ toast("Бесконечный режим уже выбран.", "ok"); return; }
+    selectOperation("endless");
+  }
   else if(act === "mode-story"){ closeModal(); operationsModal(); }
   else if(act === "mode-endless"){ closeModal(); resetGame("endless"); }
   else if(act === "ops") operationsModal();
   else if(act === "soc") socModal();
   else if(act === "codex") codexModal();
   else if(act === "hints") toggleHints();
-  else if(act === "hint-next") kiraQuickHint();
+  else if(act === "kira-hint") kiraAskHint();
   else if(act === "undo") undo();
   else if(act === "confirm-op"){ const id = pendingOp; pendingOp = null; if(id) resetGame(id); }
   else if(act === "settings") settingsModal();
@@ -6664,7 +6857,7 @@ document.addEventListener("click", (e) => {
     else { closeModal(); helpModal(true); }
   }
   else if(act === "new-game") confirmNewGame();
-  else if(act === "reset-game") resetGame();
+  else if(act === "reset-game"){ resetGame(); maybeStartTutorial(); }
   else if(act === "start"){ closeModal(); log("warn", "Смена начата. Периметр на вас."); renderAll(); saveGame(); }
   else if(act === "install-info"){
     if(state.infoTool){ install(state.infoTool); closeModal(); }
