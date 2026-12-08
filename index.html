@@ -4716,6 +4716,13 @@ function openModal(html, isStatic){
 }
 function closeModal(){
   document.getElementById("modal-root").innerHTML = "";
+  if(pendingDifficulty){
+    pendingDifficulty = false;
+    const opId = pendingDifficultyOp;
+    pendingDifficultyOp = null;
+    startShift(opId);
+    return;
+  }
   if(state.debrief){
     state.debrief = false;
     Tutorial.notify("debrief-closed");
@@ -5007,6 +5014,7 @@ function settingsModal(){
 }
 
 let pendingOp = null;
+let pendingDifficulty = false, pendingDifficultyOp = null;
 
 function whatsNewModal(){
   openModal(
@@ -6419,6 +6427,55 @@ function ensureLocalProfile(){
   return np;
 }
 
+function difficultyCard(id, accent, tag){
+  const d = DIFFICULTY[id];
+  const cur = settings.difficulty === id;
+  return '<button class="op' + (cur ? " current" : "") + '" data-diff="' + id + '" style="--oc:' + accent + '">' +
+    '<div class="op-top"><span class="op-name">' + esc(d.name) + '</span>' +
+      '<span class="op-waves">' + d.start + ' ₽</span></div>' +
+    '<div class="op-tag">' + esc(tag) + '</div>' +
+    '<div class="op-desc">' + esc(d.desc) + '</div>' +
+    '<div class="op-bonus">урон ×' + d.dmg.toFixed(2) + ' · ремонт ' + d.repairCost + ' ₽ · за волну ' + d.reward + ' ₽</div>' +
+    '<div class="op-meta">' + (cur ? "выбрана сейчас · начать →" : "выбрать и начать →") + '</div>' +
+  '</button>';
+}
+
+function difficultyModal(opId){
+  pendingDifficulty = true;
+  pendingDifficultyOp = opId || null;
+  openModal(
+    '<div class="kicker">НОВАЯ СМЕНА · SOC «СТАБИЛЬНОСТЬ-С»</div>' +
+    '<h2>С какой сложностью работаем?</h2>' +
+    '<p>Сложность задаёт стартовый бюджет, урон атак и стоимость ремонта. Позже её можно сменить в настройках, но бюджет уже начатой смены не пересчитывается.</p>' +
+    '<div class="ops">' +
+      difficultyCard("easy", "#3ddc84", "Разминка") +
+      difficultyCard("normal", "#5aa9ff", "Сбалансированно") +
+      difficultyCard("hard", "#ff7a5a", "Испытание") +
+    '</div>' +
+    '<p class="none">Щёлкните карточку — смена начнётся сразу. Обучение Киры включится, если оно не отключено в настройках.</p>',
+    true
+  );
+}
+
+function chooseDifficulty(id){
+  if(!DIFFICULTY[id]) return;
+  settings.difficulty = id;
+  saveSettings();
+  const opId = pendingDifficultyOp;
+  pendingDifficulty = false;
+  pendingDifficultyOp = null;
+  closeModal();
+  startShift(opId);
+}
+
+function startShift(opId){
+  const last = opId || settings.lastOp;
+  const op = OPERATIONS[last] && !OPERATIONS[last].holding && !OPERATIONS[last].daily && !OPERATIONS[last].puzzle
+    ? last : "campaign";
+  resetGame(op);
+  maybeStartTutorial();
+}
+
 function bootGame(){
   closeIntro();
   setGuest(false);
@@ -6430,11 +6487,7 @@ function bootGame(){
     toast("Смена продолжена: волна " + (state.wave + 1) + ".", "ok");
     return;
   }
-  const last = settings.lastOp;
-  const op = OPERATIONS[last] && !OPERATIONS[last].holding && !OPERATIONS[last].daily && !OPERATIONS[last].puzzle
-    ? last : "campaign";
-  resetGame(op);
-  maybeStartTutorial();
+  difficultyModal();
 }
 
 /* Обучение по умолчанию играет на старте новой смены; выключается в настройках. */
@@ -6697,6 +6750,9 @@ document.addEventListener("click", (e) => {
     if(m && !m.dataset.static) closeModal();
   }
 
+  const diffEl = e.target.closest("[data-diff]");
+  if(diffEl){ chooseDifficulty(diffEl.dataset.diff); return; }
+
   const opEl = e.target.closest("[data-op]");
   if(opEl){ selectOperation(opEl.dataset.op); return; }
 
@@ -6857,7 +6913,11 @@ document.addEventListener("click", (e) => {
     else { closeModal(); helpModal(true); }
   }
   else if(act === "new-game") confirmNewGame();
-  else if(act === "reset-game"){ resetGame(); maybeStartTutorial(); }
+  else if(act === "reset-game"){
+    const cur = currentOp();
+    if(cur.daily || cur.puzzle || cur.holding){ resetGame(); maybeStartTutorial(); }
+    else difficultyModal(state.operation);
+  }
   else if(act === "start"){ closeModal(); log("warn", "Смена начата. Периметр на вас."); renderAll(); saveGame(); }
   else if(act === "install-info"){
     if(state.infoTool){ install(state.infoTool); closeModal(); }
